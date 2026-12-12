@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Highly Exceptional Tutorial – CBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#14213d;--mute:#5a6578;--pri:#14305f;--pri-ink:#fff;--line:#dce1ea;--ok:#1b7a46;--bad:#b3261e;--flag:#b7791f;--gold:#c8962e;--head:#12284f;--soft:#eef2f9;--shadow:0 1px 2px rgba(20,33,61,.06),0 4px 16px rgba(20,33,61,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1423;--card:#141e33;--ink:#e6ebf4;--mute:#97a3b8;--pri:#6f93ff;--pri-ink:#0a1226;--line:#27324a;--ok:#4cc27a;--bad:#ff8a80;--flag:#e9b25a;--gold:#e0b050;--head:#192a4d;--soft:#1a2640;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1423;--card:#141e33;--ink:#e6ebf4;--mute:#97a3b8;--pri:#6f93ff;--pri-ink:#0a1226;--line:#27324a;--ok:#4cc27a;--bad:#ff8a80;--flag:#e9b25a;--gold:#e0b050;--head:#192a4d;--soft:#1a2640;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--head);color:#fff;display:grid;place-items:center;font:700 .95rem/1 "Source Serif 4",Georgia,serif;letter-spacing:.5px;box-shadow:inset 0 -3px 0 var(--gold)}
+.bn{font:700 1.05rem/1.2 "Source Serif 4",Georgia,serif}
+.bs{font-size:.8rem;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+h1{font:700 1.45rem/1.25 "Source Serif 4",Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.mute{color:var(--mute);font-size:.92rem}
+label{display:block;font-weight:600;font-size:.9rem}
+button{font:inherit;font-weight:500;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;transition:background .15s,border-color .15s,transform .05s}
+button:hover:not(:disabled){border-color:var(--pri)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:600}
+button.pri:hover:not(:disabled){filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text]{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0 16px}
+input[type=email],input[type=password]{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0 14px}
+input[type=text]:focus,input[type=email]:focus,input[type=password]:focus{border-color:var(--pri)}
+#start ul{padding-left:20px;margin:0 0 18px}
+#start li{margin-bottom:6px}
+#start .pri{width:100%;padding:14px;font-size:1.02rem}
+#meta{display:inline-block;background:var(--soft);padding:4px 12px;border-radius:999px;font-weight:500;margin:0 0 18px}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(10,18,36,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(2px)}
+.modal .card{max-width:400px;width:100%;margin:0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 15px;border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px}
+.timer.low{background:#ffd54a;color:#4a3400}
+.q{font:600 1.12rem/1.55 "Source Serif 4",Georgia,serif;margin:0 0 18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;border-radius:12px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem;color:var(--mute)}
+.opt.sel{border-color:var(--pri);background:var(--soft);box-shadow:inset 0 0 0 1px var(--pri)}
+.opt.sel b{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav .sp{flex:1}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.pal button{padding:9px 0;font-size:.88rem;border-radius:8px}
+.pal .done{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.pal .flg{box-shadow:inset 0 -4px 0 var(--flag)}
+.pal .cur{outline:2px solid var(--gold);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend span{font-size:.82rem}
+.score{font:700 2.8rem/1.1 "Source Serif 4",Georgia,serif;margin:6px 0 2px}
+.meter,.sbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter{margin:10px 0 12px}
+.meter i,.sbar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.breakdown{margin-top:16px;display:grid;gap:12px}
+.sb{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.92rem}
+.sb .sbar{grid-column:1/-1}
+.sb span:last-child{font-weight:600}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev:first-of-type{border-top:0}
+.exp{margin-top:8px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--gold);border-radius:6px;font-size:.92rem}
+.del{color:var(--bad);border-color:var(--bad)}
+.rev .del{display:block;margin-top:6px;padding:5px 12px;font-size:.82rem}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.alert{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px 14px;font-weight:600;margin-top:12px}
+h2{font:700 1.1rem/1.3 "Source Serif 4",Georgia,serif;margin:20px 0 6px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.frm{display:grid;gap:10px;margin:10px 0}
+.frm label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500}
+input[type=time],input[type=datetime-local]{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri)}
+.cd{font:700 2.6rem/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;margin:14px 0 6px}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin:20px 0 8px}
+.pcol{text-align:center;min-width:0}
+.pn{font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+.ps{font-size:.8rem;color:var(--mute);margin-top:2px}
+.pb{margin-top:8px;border-radius:10px 10px 0 0;display:grid;place-items:start center;padding-top:8px;font:700 1.7rem/1 "Source Serif 4",Georgia,serif;color:#14213d}
+.p1 .pb{height:112px;background:#d9a93c}.p2 .pb{height:84px;background:#b4bdca}.p3 .pb{height:64px;background:#cf9566}
+.pcol.you .pb{outline:3px solid var(--pri);outline-offset:2px}
+.tag{display:inline-block;background:var(--pri);color:var(--pri-ink);border-radius:99px;font-size:.7rem;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.cbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-weight:600;font-size:.88rem}
+.cbtn:hover:not(:disabled){border-color:#fff}
+.calc{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 24px));z-index:15;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 40px rgba(10,18,36,.35);user-select:none;-webkit-user-select:none}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700}
+.ch button{padding:4px 10px;font-size:.82rem;border-radius:8px}
+.cx{min-height:22px;text-align:right;color:var(--mute);font-size:.9rem;overflow-x:auto;white-space:nowrap}
+.cr{text-align:right;font:700 1.9rem/1.25 "Source Serif 4",Georgia,serif;overflow-x:auto;white-space:nowrap;min-height:46px}
+.ck{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.ck button{padding:11px 0;font-size:1rem;border-radius:10px;background:var(--soft);border-color:transparent}
+.ck button.op{background:var(--line)}
+.ck button.eq{background:var(--pri);color:var(--pri-ink)}
+.admst{font-weight:700;margin:6px 0 10px}
+@media (max-width:480px){.card{padding:16px}.score{font-size:2.3rem}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes enter{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,48,37,.55)}50%{box-shadow:0 0 0 8px rgba(217,48,37,0)}}
+@keyframes zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#start,#closed,#chk,#res>.card,#board .card{animation:rise .4s ease both}
+.modal .card{animation:zoom .18s ease both}
+#qcard.enter{animation:enter .22s ease both}
+.opt{transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--pri)}
+.opt:active{transform:scale(.985)}
+.opt.pop{animation:pop .22s ease}
+.opt b{transition:background .15s,color .15s,border-color .15s}
+button.pri{transition:filter .15s,transform .1s,box-shadow .15s}
+button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(20,48,95,.28)}
+.timer.low{background:#d93025;color:#fff;animation:pulse 1.6s infinite}
+.meter i,.sbar i{transition:width .8s ease}
+.top{display:block;padding:10px 14px 0}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px}
+.bar{top:0;bottom:auto;height:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;flex-direction:column;align-items:center;padding:8px 14px 9px;border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:.88rem;line-height:1.25;transition:background .15s}
+.tab:hover:not(:disabled){background:rgba(255,255,255,.2);border-color:transparent}
+.tab small{font-weight:500;opacity:.8;font-size:.72rem}
+.tab.on{background:var(--card);color:var(--ink)}
+.tab.on small{color:var(--mute);opacity:1}
+.qh{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.85rem;font-weight:600;margin-bottom:10px}
+.pal{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+.pal button{padding:10px 0;font-weight:600;border-radius:8px;background:var(--card);transition:transform .1s,background .15s}
+.pal button:active{transform:scale(.94)}
+.pal .done{background:var(--ok);border-color:var(--ok);color:#fff}
+.pal .flg{box-shadow:none;background:var(--flag);border-color:var(--flag);color:#fff}
+.pal .cur{outline:3px solid var(--pri);outline-offset:2px}
+.legend{gap:14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line);background:var(--card)}
+.sw.sa{background:var(--ok);border-color:var(--ok)}.sw.sf{background:var(--flag);border-color:var(--flag)}
+.kbd{font-size:.8rem}
+#qcard .nav{flex-wrap:nowrap}
+#qcard .nav button{padding:11px 13px;white-space:nowrap}
+/* ===== Responsive breakpoints: phone 1 column, tablet 2, desktop 3 ===== */
+#side{display:none}
+.sub{display:block;width:100%;text-align:left;margin-bottom:8px;padding:10px 12px;border-radius:10px}
+.sub.on{border-color:var(--pri);background:var(--soft)}
+.sub .r2{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.9rem;margin-bottom:6px}
+@media (min-width:768px){
+  .wrap{max-width:920px}
+  #start,#closed,#chk,#res,#board{max-width:720px;margin-left:auto;margin-right:auto}
+  #own,#adm{max-width:720px;margin-left:auto;margin-right:auto}
+  #exam{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"top top" "q p";column-gap:14px;align-items:start}
+  #exam .top{grid-area:top}
+  #qcard{grid-area:q}
+  #pcard{grid-area:p;position:sticky;top:124px}
+  .pal{grid-template-columns:repeat(5,1fr)}
+  .q{font-size:1.22rem}
+  .opt{padding:14px 16px}
+  .breakdown{grid-template-columns:repeat(2,1fr);gap:14px 28px}
+}
+@media (min-width:1024px){
+  .wrap{max-width:1120px}
+  #res{max-width:900px}
+  #exam{grid-template-columns:230px minmax(0,1fr) 290px;grid-template-areas:"top top top" "s q p"}
+  #side{display:block;grid-area:s;position:sticky;top:96px}
+  #exam .tabs{display:none}
+  #exam .top{padding-bottom:10px}
+  #pcard{top:96px}
+  .breakdown{grid-template-columns:repeat(4,1fr);gap:14px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header class="brand"><div class="mark">HET</div><div><div class="bn">Highly Exceptional Tutorial</div><div class="bs">Computer-Based Test</div></div></header>
+
+<div id="own" class="card hide"><h1>Tutor view</h1><p class="mute">Results saved by signed-in students.</p>
+<div class="row"><button id="ownbtn">Load all results</button><button id="csvbtn">Copy as spreadsheet (CSV)</button><button id="delall" class="del">Delete all results</button></div>
+<div id="delmsg" class="mute" role="status"></div>
+<textarea id="csvbox" readonly rows="6" class="hide" style="width:100%;margin-top:10px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+<div id="ownlist" style="margin-top:10px"></div>
+<hr><h2>Leaderboard</h2>
+<p class="mute">Ranked by best score, then fastest time. Tests that ended early are not counted. Preview first, then announce to show the top three to every student.</p>
+<div class="row"><button id="prevtop">Preview top 3</button><button id="annc" class="pri">Announce top 3</button><button id="unannc">Remove announcement</button></div>
+</div>
+<div id="adm" class="card hide"><h1>Admin: opening hours</h1>
+<p class="mute">Only people with edit access to this page can change these settings. All times are Nigeria time (WAT).</p>
+<div class="admst" id="admstat"></div>
+<div class="row"><button id="ovClosed">Close site now</button><button id="ovOpen">Open site now</button><button id="ovAuto">Follow schedule</button></div>
+<hr><h2>Schedule</h2>
+<div class="frm">
+<label><input type="checkbox" id="dOn"> Close every day from <input type="time" id="dClose"> until <input type="time" id="dOpen"></label>
+<label><input type="checkbox" id="oOn"> Close once from <input type="datetime-local" id="oFrom"> until <input type="datetime-local" id="oTo"></label>
+</div>
+<div class="row"><button id="schsave" class="pri">Save schedule</button></div><div class="mute" id="schmsg"></div></div>
+<div id="board" class="hide"></div>
+<div id="chk" class="card"><p class="mute" style="margin:0">Checking opening hours…</p></div>
+<div id="closed" class="card hide"><h1>The test is closed</h1><p class="mute">It reopens automatically. You do not need to refresh this page.</p><div class="cd" id="cd"></div><p id="reopen" style="margin:0;font-weight:600"></p><button type="button" id="retry" class="pri hide" style="margin-top:14px">Retry</button></div>
+
+<div id="start" class="card">
+  <h1 id="ttl"></h1>
+  <p class="mute" id="meta"></p>
+  <p class="mute" id="hrs" style="margin-top:0"></p>
+  <label for="nm">Candidate name</label><input type="text" id="nm" placeholder="Enter your full name" autocomplete="name">
+  <ul class="mute" aria-label="Test rules">
+    <li>Tap an option to answer. You can change it any time before submitting.</li>
+    <li>Pick a subject tab, then use the numbers to jump to any question. Green means answered and amber means flagged.</li>
+    <li class="kbd">On a computer you can press A to E to answer, N for next, P for previous and F to flag.</li>
+    <li>The test submits itself when the timer reaches zero.</li>
+    <li>A calculator is available during the test. Tap <b>Calculator</b> at the top, next to the timer.</li>
+    <li><b>Do not leave this page.</b> If you switch tabs or apps, you get one warning. If you leave a second time, your test ends automatically and is marked as ended early.</li>
+  </ul>
+  <button class="pri" id="go">Start test</button>
+</div>
+
+<div id="exam" class="hide">
+  <div class="top"><div class="trow"><div><div id="who" style="font-weight:600"></div><div id="prog" style="font-size:.85rem"></div></div><div style="display:flex;gap:8px;align-items:center"><button type="button" class="cbtn" id="calcbtn">Calculator</button><div class="timer" id="tm"></div></div></div><div class="tabs" id="tabs"></div><div class="bar"><i id="bar"></i></div></div>
+  <aside class="card" id="side"><h2 style="margin-top:0">Subjects</h2><div id="slist"></div></aside>
+  <div class="card" id="qcard">
+    <div class="qh" id="qh"></div>
+    <p class="q" id="qt"></p>
+    <div id="ops"></div>
+    <div class="nav">
+      <button id="prev">← Previous</button>
+      <button id="flag">⚑ Flag</button>
+      <span class="sp"></span>
+      <button id="next" class="pri">Next →</button>
+    </div>
+  </div>
+  <div class="card" id="pcard">
+    <div class="legend mute"><span><i class="sw sa"></i>Answered <b id="lgA">0</b></span><span><i class="sw"></i>Not answered <b id="lgU">0</b></span><span><i class="sw sf"></i>Flagged <b id="lgF">0</b></span></div>
+    <div class="pal" id="pal" style="margin:10px 0 14px"></div>
+    <button class="pri" id="sub">Submit test</button>
+  </div>
+</div>
+
+<div id="dlg" class="modal hide"><div class="card"><p id="dlgmsg" style="margin-top:0;font-weight:600"></p><div class="nav"><button id="dlgno">Go back</button><span class="sp"></span><button id="dlgyes" class="pri">Submit</button></div></div></div>
+
+<div id="ask" class="modal hide" role="dialog" aria-modal="true"><div class="card"><p id="askmsg" style="margin-top:0;font-weight:600"></p><label id="askrow" style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><input type="checkbox" id="askchk"> I understand this cannot be undone</label><div class="nav"><button type="button" id="askno">Cancel</button><span class="sp"></span><button type="button" id="askyes" class="del">Delete</button></div></div></div>
+
+<div id="calc" class="calc hide" role="dialog" aria-label="Calculator"><div class="ch"><span>Calculator</span><span><button type="button" id="cdeg">DEG</button> <button type="button" id="cclose" aria-label="Close calculator">Close</button></span></div><div class="cx" id="cexp"></div><div class="cr" id="cres">0</div><div class="ck" id="ckeys"></div></div>
+
+<div id="warn" class="modal hide"><div class="card"><h1 class="bad" style="margin-top:0">⚠ Warning</h1><p style="font-weight:600">You left the test page. This is your only warning. If you leave again, your test will end automatically and your result will show it was ended early.</p><div class="nav"><span class="sp"></span><button id="warnok" class="pri">Continue test</button></div></div></div>
+
+<div id="res" class="hide"></div>
+</div>
+
+<script>
+/* ===== Firebase connection: paste YOUR web app config here ===== */
+var CFG = {
+  apiKey: "AIzaSyDuX7mAMIDJgQIXwKMIwqXikS0Mib7p9GQ",
+  authDomain: "hetcbt.firebaseapp.com",
+  projectId: "hetcbt",
+  appId: "1:602308606985:web:de7502261b863199d4ccd8"
+};
+/* ===== Do not edit below this line ===== */
+window.__fbConfigured = !/PASTE/.test(CFG.apiKey);
+window.__fbReady = new Promise(function(res){ window.__fbResolve = res; });
+window.claude = { use: async function(n){ var f = await window.__fbReady; return f ? (f[n] || null) : null; } };
+(async function(){
+  try{
+    if(/PASTE/.test(CFG.apiKey)){ window.__fbResolve(null); return; }
+    var B = "https://www.gstatic.com/firebasejs/10.12.2/";
+    var A = await import(B+"firebase-app.js"), AU = await import(B+"firebase-auth.js"), FS = await import(B+"firebase-firestore.js");
+    var app = A.initializeApp(CFG), auth = AU.getAuth(app), fs = FS.initializeFirestore(app, {ignoreUndefinedProperties:true});
+    var first = await new Promise(function(res){ var off = AU.onAuthStateChanged(auth, function(u){ off(); res(u); }); });
+    if(!first) await AU.signInAnonymously(auth);
+    window.HETAUTH = {
+      signIn: function(e,p){ return AU.signInWithEmailAndPassword(auth, e, p); },
+      signOut: function(){ return AU.signOut(auth); }
+    };
+    window.__fbResolve({
+      user: {
+        id: async function(){ return auth.currentUser.uid; },
+        canEdit: async function(){
+          if(!auth.currentUser || auth.currentUser.isAnonymous) return false;
+          try{ var d = await FS.getDoc(FS.doc(fs, "admins", auth.currentUser.uid)); return d.exists(); }catch(e){ return false; }
+        }
+      },
+      db: {
+        doc: function(path){ var r = FS.doc(fs, path); return {
+          get: async function(){ var s = await FS.getDoc(r); return {exists: s.exists(), data: function(){ return s.data(); }}; },
+          set: function(v){ return FS.setDoc(r, v); },
+          delete: function(){ return FS.deleteDoc(r); } }; },
+        collection: function(name){ return { get: async function(){
+          var s = await FS.getDocs(FS.collection(fs, name));
+          return {docs: s.docs.map(function(d){ return {id:d.id, data:function(){ return d.data(); }}; })}; } }; }
+      }
+    });
+  }catch(e){ console.error(e); window.__fbResolve(null); }
+})();
+</script>
+<div id="alog" class="modal hide"><div class="card"><h1 style="margin-top:0">Admin sign in</h1><p class="mute">For tutors only. Students do not need to sign in.</p>
+<label for="aem">Email</label><input type="email" id="aem" autocomplete="username"><label for="apw">Password</label><input type="password" id="apw" autocomplete="current-password">
+<div class="mute" id="amsg" style="margin-bottom:10px"></div><div class="nav"><button id="acancel">Cancel</button><span class="sp"></span><button id="alogin" class="pri">Sign in</button></div></div></div>
+<p style="text-align:center;margin-top:24px"><button id="alink" type="button" style="border:0;background:none;text-decoration:underline;font-size:.85rem;padding:6px;color:var(--mute)">Admin sign in</button></p>
+
+<script>
+// ===== EDIT HERE: title, time, and questions =====
+var TITLE = "Highly Exceptional Tutorial – CBT Practice";
+var MINUTES = 60;
+// Each question: [text, [options], index of correct option (0=A, 1=B, 2=C, 3=D, 4=E), explanation]
+var RAW = [
+["The process represented by the equation below is: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", ["Protein synthesis", "Respiration", "Photosynthesis", "Transpiration", "Translocation"], 2, "Photosynthesis is the process by which green plants manufacture glucose using carbon dioxide and water in the presence of light and chlorophyll. Oxygen is released as a by-product."],
+["The oxygen given off during photosynthesis is derived from:", ["Sunlight", "Chlorophyll", "Carbon dioxide", "Atmosphere", "Water"], 4, "The oxygen released during photosynthesis comes from the splitting of water molecules during photolysis."],
+["Which of these elements is required by plants in small quantities only?", ["Boron", "Nitrogen", "Phosphorus", "Magnesium", "Potassium"], 0, "Boron is a micronutrient required by plants in very small quantities for proper growth and development."],
+["Which of these is a direct photosynthetic product?", ["Glucose", "Starch", "Protein", "Fats", "Latex"], 0, "Glucose is the immediate carbohydrate product of photosynthesis. It can later be converted into starch for storage."],
+["An organism which lives on the remains of a dead plant is:", ["An endoparasite", "A saprophyte", "A commensal", "A symbiont", "An ectoparasite"], 1, "A saprophyte obtains nutrients from dead and decaying organic matter."],
+["Which of the following substances is a trace element for plants?", ["Potassium", "Sodium", "Copper", "Phosphate", "Nitrate"], 2, "Copper is a trace element required by plants in small quantities for enzyme activities and other metabolic processes."],
+["A sugar solution was boiled with Fehling's solutions A and B, and the colour remained blue. The sugar tested was:", ["Glucose", "Maltose", "Fructose", "Sucrose", "Lactose"], 3, "Sucrose is a non-reducing sugar. It does not give a positive result with Fehling's solution unless it is first hydrolysed."],
+["Alkaline pyrogallol was used in an experiment. That experiment must have been connected with:", ["Excretion", "Germination", "Transpiration", "Digestion", "Photosynthesis"], 1, "Alkaline pyrogallol absorbs oxygen. It is used in the experiment showing that oxygen is necessary for germination: seeds kept with it do not germinate."],
+["The element nitrogen is utilized in:", ["Formation of ATP", "Formation of glucose", "Formation of amino acids", "Photosynthesis", "None of the above"], 2, "Nitrogen is needed by plants to manufacture amino acids, which are the building blocks of proteins."],
+["Magnesium is utilized in the formation of:", ["ATP", "Glucose", "Amino acids", "Chlorophyll", "Fats"], 3, "Magnesium is an essential component of the chlorophyll molecule, which absorbs light energy during photosynthesis."],
+["In testing for glucose, the necessary reagent and the condition under which the reagent reacts best are:", ["Fehling's reagent, in the cold", "Million's reagent, boiled", "Fehling's reagent in acid medium, heated", "Iodine solution, boiled", "Fehling's reagent in neutral or alkaline medium, boiled"], 4, "Fehling's solution is used to test for reducing sugars. On heating, a positive result produces a brick-red precipitate."],
+["A green plant growing in a compost pit is feeding:", ["Holozoically", "Parasitically", "Saprophytically", "Holophytically", "In none of the above ways"], 3, "Green plants manufacture their own food through photosynthesis. This mode of nutrition is called holophytic nutrition."],
+["The mushroom is an organism which feeds:", ["Parasitically", "Saprophytically", "Holozoically", "Symbiotically", "Autotrophically"], 1, "Mushrooms obtain nutrients from dead and decaying organic materials."],
+["If Benedict's solution gives a positive result in a food test, the food contains:", ["Sugar", "Protein", "Oil", "Fat", "Cellulose"], 0, "Benedict's solution tests for reducing sugars. A positive result produces a colour change, commonly ending in a brick-red precipitate when sufficient sugar is present."],
+["The deficiency of Vitamin D leads to:", ["Scurvy", "Pellagra", "Rickets", "Beriberi", "Polio"], 2, "Vitamin D helps the body absorb calcium and maintain healthy bones. Its deficiency in children can cause rickets."],
+["Which of these substances is likely to be deficient in the diet of a person having goitre?", ["Potassium", "Calcium", "Iodine", "Sodium", "Phosphorus"], 2, "Iodine is required for the production of thyroid hormones. Its deficiency can cause enlargement of the thyroid gland, known as goitre."],
+["Kwashiorkor is caused by severe deficiency of:", ["Water", "Oil", "Drugs", "Proteins", "Sugars"], 3, "Kwashiorkor is a form of severe protein deficiency, particularly associated with inadequate dietary protein."],
+["Which of the following pairs are the products of sucrose hydrolysis?", ["Glucose + glucose", "Fructose + fructose", "Glucose + fructose", "Galactose + fructose", "Fructose + galactose"], 2, "Sucrose is a disaccharide. During hydrolysis, it breaks down into glucose and fructose."],
+["If an organic compound has its hydrogen-to-oxygen ratio as 2:1, it is likely to be:", ["A protein", "A carbohydrate", "A fat", "A fatty acid and glycerol", "An amino acid"], 1, "Carbohydrates generally have hydrogen and oxygen in the ratio of 2:1, similar to water."],
+["Which of the following elements are necessary for the formation of chlorophyll in a plant?", ["Magnesium and iron", "Calcium and potassium", "Calcium and sulphur", "Potassium and sulphur", "Phosphorus and potassium"], 0, "Magnesium forms the central part of the chlorophyll molecule, while iron is required for chlorophyll formation and related processes."],
+["Which of the following statements is NOT true of insectivorous plants?", ["They obtain part of their food by trapping and feeding on insects.", "They attract insects simply because of pollination.", "They can grow in soils poor in nitrogenous salts.", "They can supplement their nitrogen supply by feeding on insects.", "Examples include butterworts, sundews and pitcher plants."], 1, "Insectivorous plants trap insects mainly to supplement their nitrogen supply because they often grow in nitrogen-deficient soils."],
+["A mixture of mercurous and mercuric nitrates is added to a food substance. A white precipitate is formed which on gentle heating turns red. The food substance is:", ["Protein", "Oil", "Carbohydrate", "Fat", "Fatty acid"], 0, "This is Millon's test. A positive result produces a red colour on heating, indicating the presence of protein."],
+["In a Biuret test, some protein was mixed with sodium hydroxide solution. Which of the following chemicals should be added to the mixture for a positive result?", ["Mercurous nitrate", "Copper sulphate", "Mercuric nitrate", "Sodium carbonate", "Ammonium hydroxide"], 1, "The Biuret test uses sodium hydroxide and copper sulphate. A positive result gives a violet or purple colour due to peptide bonds in proteins."],
+["The vitamin which is important in the formation of the retina pigments is:", ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], 0, "Vitamin A is needed for the formation of visual pigments in the retina. Its deficiency may cause night blindness."],
+["In the standard experiment to show that oxygen is given off during photosynthesis, sodium bicarbonate is used to:", ["Neutralize the acid in water", "Supply mineral salts to the water plant", "Supply carbon dioxide for photosynthesis", "Kill micro-organisms in water"], 2, "Sodium bicarbonate releases carbon dioxide into the water, providing the aquatic plant with carbon dioxide for photosynthesis."],
+["A machine gun of mass 5 kg fires a 50 g bullet at a speed of 100 m/s. What is the recoil speed of the machine gun?", ["0.5 m/s", "1.0 m/s", "1.5 m/s", "2.0 m/s"], 1, "Momentum is conserved: 5 × v = 0.05 × 100, so v = 1.0 m/s. (50 g = 0.05 kg.)"],
+["A man stands on a spring scale placed in a lift. If the lift descends at constant velocity, the scale reads a weight that is:", ["Greater than the weight of the man", "The same as the weight of the man", "Zero", "Less than the weight of the man"], 1, "At constant velocity the acceleration is zero, so the scale reads the man's true weight."],
+["A rocket burns fuel at the rate of 0.01 kg/s and ejects gas at a velocity of 5,000 m/s. What is the force exerted on the rocket?", ["5 N", "50 N", "500 N", "5,000 N"], 1, "Force = mass ejected per second × exhaust velocity = 0.01 × 5,000 = 50 N."],
+["A force of 16 N is applied to a 4 kg block initially at rest on a smooth horizontal surface. What is the velocity of the block after 5 seconds?", ["4 m/s", "10 m/s", "20 m/s", "50 m/s"], 2, "a = F/m = 16/4 = 4 m/s². v = u + at = 0 + (4 × 5) = 20 m/s."],
+["A gun of mass 2 kg fires a bullet of mass 1.6 × 10⁻³ kg at a velocity of 150 m/s. What is the recoil velocity of the gun?", ["0.12 m/s", "1.2 m/s", "12 m/s", "150 m/s"], 0, "Momentum is conserved: 2 × v = 1.6 × 10⁻³ × 150 = 0.24, so v = 0.12 m/s."],
+["Which of the following best explains inertia?", ["Ability to overcome gravity", "Reluctance to stop moving", "Readiness to start moving", "Reluctance to change its state of rest or motion"], 3, "Inertia is the reluctance of a body to change its state of rest or of uniform motion in a straight line."],
+["Which of the following is NOT a force?", ["Friction", "Tension", "Upthrust", "Impulse"], 3, "Impulse is force × time and equals the change in momentum. It is measured in Ns, so it is not a force."],
+["A bullet of mass 0.05 kg travelling at 500 m/s strikes a thick vertical wall and penetrates through a distance of 0.25 m before coming to rest. Calculate the average force exerted by the wall on the bullet.", ["25 N", "50 N", "250 N", "25,000 N"], 3, "The bullet's kinetic energy is ½(0.05)(500²) = 6,250 J. Average force × distance = 6,250, so F = 6,250/0.25 = 25,000 N."],
+["An elevator of mass 1,000 kg descends vertically with an acceleration of 1 m/s². If acceleration due to gravity is 10 m/s², calculate the tension in the supporting cable.", ["1,000 N", "9,000 N", "10,000 N", "11,000 N"], 1, "For a lift accelerating downwards, T = m(g − a) = 1,000 × (10 − 1) = 9,000 N."],
+["A jet engine develops a thrust of 270 N when the velocity of its exhaust gases relative to the engine is 300 m/s. What is the mass of material ejected per second?", ["81 kg", "9 kg", "0.9 kg", "0.09 kg"], 2, "Thrust = mass per second × exhaust velocity, so mass per second = 270/300 = 0.9 kg."],
+["An arrow of mass 0.1 kg moving horizontally at 15 m/s is shot into a wooden block of mass 0.4 kg lying at rest on a smooth horizontal surface. Calculate their common velocity after impact.", ["3 m/s", "7.5 m/s", "15 m/s", "30 m/s"], 0, "Momentum is conserved: 0.1 × 15 = (0.1 + 0.4)v, so v = 3 m/s."],
+["A body of mass 2 kg moving vertically upwards increases its velocity uniformly from 10 m/s to 40 m/s in 4 seconds. Neglecting air resistance, calculate the upward vertical force acting on the body.", ["15 N", "20 N", "35 N", "45 N"], 2, "a = (40 − 10)/4 = 7.5 m/s². F − mg = ma, so F = m(g + a) = 2 × (10 + 7.5) = 35 N (g = 10 m/s²)."],
+["A ball of mass 0.15 kg is kicked against a rigid wall with a horizontal velocity of 50 m/s. If it rebounds with a horizontal velocity of 30 m/s, calculate the impulse of the ball on the wall.", ["3.0 Ns", "4.5 Ns", "7.5 Ns", "12.0 Ns"], 3, "Impulse equals the change in momentum. The direction reverses, so it is 0.15 × (50 + 30) = 12.0 Ns."],
+["A bullet of mass 0.025 kg penetrates a wooden block through a thickness of 0.15 m. If the average resisting force of the wood is 7.5 × 10³ N, calculate the speed of the bullet just before it hits the block.", ["450 m/s", "400 m/s", "300 m/s", "250 m/s"], 2, "Work done against the wood is 7,500 × 0.15 = 1,125 J. So ½(0.025)v² = 1,125, giving v = 300 m/s."],
+["A lead bullet of mass 0.05 kg is fired with a velocity of 200 m/s into a lead block of mass 0.95 kg. If the bullet remains embedded in the block, calculate their final kinetic energy.", ["50 J", "100 J", "150 J", "200 J"], 0, "Momentum is conserved: 0.05 × 200 = (0.05 + 0.95)v, so v = 10 m/s. Kinetic energy = ½(1)(10²) = 50 J."],
+["Two bodies have masses in the ratio 3:1. They experience forces which impart accelerations in the ratio 2:9 respectively. Find the ratio of the forces.", ["1:4", "2:3", "3:2", "5:1"], 1, "F = ma, so F₁ : F₂ = (3 × 2) : (1 × 9) = 6 : 9 = 2 : 3."],
+["A rope is used to pull a mass of 10 kg vertically upwards. Determine the tension in the rope if, starting from rest, the mass acquires a velocity of 4 m/s in 8 seconds.", ["105 N", "95 N", "50 N", "5 N"], 0, "a = (4 − 0)/8 = 0.5 m/s². T = m(g + a) = 10 × (10 + 0.5) = 105 N (g = 10 m/s²)."],
+["If the total force acting on a particle is zero, its linear momentum will:", ["Increase", "Decrease", "Remain constant", "Become zero immediately"], 2, "By Newton's laws, force is the rate of change of momentum. With zero total force, momentum stays constant."],
+["A body weighing 80 N stands in an elevator that is about to move. The force exerted by the floor on the body as the elevator moves upwards with an acceleration of 5 m/s² is:", ["160 N", "120 N", "80 N", "40 N"], 1, "Mass = 80/10 = 8 kg. Floor force R = W + ma = 80 + (8 × 5) = 120 N (g = 10 m/s²)."],
+["A force of 100 N is used to kick a football of mass 0.8 kg. Find the velocity with which the ball moves if it takes 0.8 seconds to be kicked.", ["32 m/s", "50 m/s", "64 m/s", "100 m/s"], 3, "Impulse equals change in momentum: Ft = mv, so 100 × 0.8 = 0.8v and v = 100 m/s."],
+["Which of the following demonstrates Newton's third law of motion? I. Jet-propelled aircraft II. Rocket propulsion III. Recoil of a gun IV. A person walking", ["I and II only", "I, II and III only", "II and IV only", "I, II, III and IV"], 3, "All four involve an action and an equal, opposite reaction: exhaust gases, recoil, and the foot pushing back on the ground."],
+["A body of mass 12 kg travelling at 4.2 m/s collides with another body of mass 18 kg at rest. Calculate their common velocity if the two bodies coalesce after collision.", ["1.28 m/s", "1.68 m/s", "2.10 m/s", "4.20 m/s"], 1, "Momentum is conserved: 12 × 4.2 = (12 + 18)v, so v = 50.4/30 = 1.68 m/s."],
+["An object is projected with a velocity of 80 m/s at an angle of 30° to the horizontal. Calculate its maximum height.", ["20 m", "80 m", "160 m", "320 m"], 1, "H = (u sin θ)²/2g = (80 × sin 30°)²/20 = 40²/20 = 80 m (g = 10 m/s²)."],
+["A motorcyclist travelling at 30 m/s starts applying his brakes when he is 50 m from a traffic light. If he just reaches the traffic light and stops, calculate his deceleration.", ["5 m/s²", "9 m/s²", "10 m/s²", "18 m/s²"], 1, "v² = u² − 2as, so 0 = 30² − 2a(50) and a = 9 m/s²."],
+["A train has an initial velocity of 20 m/s and is subjected to a uniform deceleration of 2 m/s². Calculate the time required to bring the train to a complete halt.", ["5 s", "10 s", "20 s", "40 s"], 1, "v = u − at, so 0 = 20 − 2t and t = 10 s."],
+["Some robbers are on the prowl; we must be ______.", ["alert", "at alert", "on the alert", "for alert"], 2, "The correct expression is \"on the alert\", meaning to be watchful or prepared for possible danger."],
+["The students were suspended because they were ______.", ["indisciplined", "undisciplined", "undiscipled", "disciplinary"], 1, "Undisciplined describes someone who does not obey rules or behave properly."],
+["I had not given the question a thought before; my answer came ______.", ["momentarily", "in an instant", "on the spur of the moment", "just like that"], 2, "\"On the spur of the moment\" means doing something suddenly without planning or preparation."],
+["Why do you worry about such ______ matters?", ["insignificant", "significant", "non-significant", "unsignificant"], 0, "Insignificant means unimportant or not worthy of serious consideration."],
+["The small girl is ______ than her elder sister.", ["more cleverer", "very clever", "much cleverer", "much more cleverer"], 2, "\"Cleverer\" is the comparative form of clever. We use \"much\" to emphasize the degree of comparison. We do not use \"more\" and the -er ending together."],
+["This section of the test will ______ questions on set passages.", ["consist", "comprise of", "contain", "carry"], 2, "\"Contain\" means to include something. The word \"comprise\" does not normally take \"of\" in this construction."],
+["If you want a successful marriage, you ______ pray for it.", ["have better", "better", "had better", "would better"], 2, "\"Had better\" is used to give strong advice or make a recommendation. Example: You had better study for your examination."],
+["Now, I am used ______ bread without butter.", ["to eat", "in eating", "of eating", "to eating"], 3, "The expression \"be used to\" takes a noun or gerund (-ing form). Example: I am used to waking up early."],
+["One can no longer take for granted today what ______ enjoyed in the University some years ago.", ["you", "one", "he/she", "one/you"], 1, "\"One\" is an indefinite pronoun used to refer to people generally. It maintains consistency in formal expressions."],
+["Yemi said, \"I'm coming\" to her friend Biola who was waiting for her instead of saying ______.", ["Wait for me in a moment.", "I will come.", "I'll be with you in a moment.", "I'll come now."], 2, "This is the more appropriate expression when someone wants another person to wait briefly."],
+["The woman warned her daughter not to ______ with bad boys.", ["move", "be moving", "be keeping company", "keep company"], 3, "The correct expression is \"keep company with somebody\", meaning to associate or spend time with someone."],
+["The vermin on his body ______ the lunatic look hideous.", ["makes", "make", "makes the lunatic to look", "make the lunatic to look"], 1, "\"Vermin\" is treated as a plural noun in this construction and therefore takes the plural verb \"make\"."],
+["The President refused to shake ______ with the visiting Prime Minister.", ["hand", "hands", "a hand", "his hand"], 1, "The correct expression is \"shake hands with somebody\"."],
+["I was so anxious to arrive early for the lecture that I ______ my notes in the car.", ["forgot", "left", "dropped", "abandoned"], 1, "\"Left my notes in the car\" means that the speaker forgot to take the notes along."],
+["The old man couldn't help ______ at his grandson's babbling.", ["to laugh", "that he laughed", "laughing", "in laughing"], 2, "The expression \"couldn't help\" is followed by a gerund (-ing form). Example: She couldn't help crying."],
+["When we visited him, he offered us a variety of ______ drinks such as whisky and brandy.", ["hot", "local", "hard", "soft"], 2, "Hard drinks refer to strong alcoholic drinks such as whisky and brandy."],
+["The exercise will be easily accomplished by the team if members ______ their resources together.", ["pull", "pool", "pull together", "pool together"], 1, "To pool resources means to combine resources for a common purpose."],
+["I would like to ______ my father to Kaduna.", ["accompany", "follow", "escort", "join"], 0, "Accompany means to go somewhere with another person. Example: I will accompany my father to Kaduna."],
+["If you have not been here before, ______ ask the way.", ["it were better you", "it would be better you", "you'd better", "you would better"], 2, "\"You'd better\" is the correct expression for giving advice or making a recommendation."],
+["Go straight down the hill and take the third ______ on the left. You can't miss it.", ["bend", "branch", "junction", "turning"], 3, "A turning is a point where a road branches or changes direction."],
+["It is time the room ______. It looks awful.", ["is redecorated", "was redecorated", "is being redecorated", "has been redecorated"], 1, "The expression \"It is time\" is commonly followed by a past-tense verb when referring to something that should happen now. Example: It is time we went home."],
+["Her mother said to her, \"I ______ the dinner now.\"", ["would rather you cooked", "would rather you cook", "would rather you not cook", "would rather you have cooked"], 0, "\"Would rather\" is followed by a subject and a past-tense verb when expressing a preference about another person's action."],
+["During the examination, a student ______ more answer sheets.", ["requested", "requested for", "requests for", "request"], 0, "The verb \"request\" takes a direct object. We say \"requested more answer sheets\", not \"requested for more answer sheets\"."],
+["It was an ______ moment for us to be welcoming the new Vice-Chancellor.", ["opportune/privileged", "opportuned/privileged", "opportune/opportuned", "opportuned/opportune"], 0, "\"Opportune\" means suitable or occurring at the right time, while \"privileged\" means having a special advantage or honour."],
+["This is to congratulate you on your success in the last examination and to wish you ______.", ["more grease to your elbow", "more power to your elbow", "some grease on your elbow", "some power to your elbow"], 1, "\"More power to your elbow\" is an idiomatic expression used to encourage someone or wish them continued success."],
+["A small quantity of solid ammonium chloride (NH₄Cl) is heated gently in a test tube. The solid gradually disappears and produces a mixture of two gases. On cooling, a white deposit is observed on the cooler part of the test tube. The ammonium chloride has undergone:", ["Sublimation", "Precipitation", "Evaporation", "Decomposition"], 3, "Heating breaks ammonium chloride down into two different gases, ammonia and hydrogen chloride: NH₄Cl ⇌ NH₃ + HCl. This is thermal decomposition (thermal dissociation). On cooling, the two gases recombine to form the white deposit."],
+["Which of the following changes is a physical change?", ["Adding iron filings to aerated water", "Adding sodium metal to water", "Cooling a solution of copper(II) sulphate to obtain hydrated salt", "Burning domestic gas"], 2, "Cooling a saturated solution causes crystals to form. No new substance is produced, so it is a physical change."],
+["Which technique can be used to show that chlorophyll pigments are a mixture of chemical compounds and not a single coloured compound?", ["Crystallization", "Sublimation", "Filtration", "Chromatography"], 3, "Chromatography separates the different coloured pigments present in chlorophyll based on their different rates of movement."],
+["Which of the following compounds and elements would sublime on exposure to the atmosphere?", ["Ice", "Sulphur", "Phosphorus", "Iodine", "Potassium iodide"], 3, "Iodine changes directly from solid to vapour when heated. This process is called sublimation."],
+["Which of the following processes does NOT lead to a chemical change?", ["Stirring iron in sulphur without heating", "Stirring sodium carbonate in water", "Stirring glucose in concentrated sulphuric acid", "Mixing sulphur(VI) oxide with water", "Adding an acid against a base"], 0, "Simply mixing iron and sulphur produces a physical mixture. No new substance is formed until they react under suitable heating."],
+["A mixture of ammonium chloride and barium sulphate can best be separated by:", ["Addition of water followed by filtration then sublimation", "Addition of water followed by sublimation", "Sublimation followed by addition of water and filtration", "Fractional distillation", "Fractional crystallization"], 2, "Ammonium chloride is first removed by sublimation, leaving barium sulphate behind. Barium sulphate is insoluble in water, so it can be washed and recovered by filtration."],
+["Sodium chloride can be obtained from brine by:", ["Filtration", "Decantation", "Distillation", "Evaporation", "Sublimation"], 3, "Evaporation removes water from brine, leaving solid sodium chloride behind."],
+["A pure solid usually melts:", ["Over a wide range of temperature", "Over a narrow range of temperature", "At a lower temperature than its impurities", "At the same temperature as its impurities"], 1, "A pure solid has a definite melting point and melts over a very narrow temperature range."],
+["Chromatography is used to separate components of mixtures which differ in their rates of:", ["Diffusion", "Migration", "Reaction", "Sedimentation"], 1, "Chromatography separates mixture components according to differences in their rates of movement through a stationary medium."],
+["Which of the following is an example of a chemical change?", ["Dissolution of salt in water", "Rusting of iron", "Melting of ice", "Separating a mixture by distillation"], 1, "Rusting is a chemical change because iron reacts with oxygen and moisture to form a new substance called rust."],
+["A mixture of iron and sulphur can be separated by dissolving the mixture in:", ["Steam", "Dilute hydrochloric acid", "Dilute sodium hydroxide", "Benzene"], 3, "Sulphur dissolves in benzene, whereas iron does not. Filtration separates the iron, and evaporation can recover the sulphur."],
+["Sieving is a technique used to separate mixtures containing solid particles of different:", ["Sizes", "Shapes", "Colours", "Chemical compositions"], 0, "Sieving separates solid particles according to differences in their sizes."],
+["Pure solvents can be obtained by:", ["Distillation", "Condensation", "Extraction", "Evaporation"], 0, "Distillation involves vaporization followed by condensation. It is used to obtain pure solvents from mixtures."],
+["Sugar is separated from its impurities by:", ["Distillation", "Evaporation", "Precipitation", "Crystallization"], 3, "Crystallization is used to obtain pure crystals of a substance from a solution containing impurities."],
+["A mixture of sand, ammonium chloride and sodium chloride is best separated by:", ["Sublimation followed by addition of water and filtration", "Sublimation followed by addition of water and evaporation", "Addition of water followed by filtration and sublimation", "Addition of water followed by crystallization and sublimation"], 0, "Ammonium chloride is first removed by sublimation. Water dissolves sodium chloride, while sand remains undissolved and is removed by filtration. The filtrate is then evaporated to recover sodium chloride."],
+["A mixture of petrol and water can be separated through the use of:", ["Filter paper", "Separating funnel", "Centrifugation", "Distillation"], 1, "Petrol and water are immiscible liquids. They form separate layers and can be separated using a separating funnel."],
+["Chlorophyll obtained from the green leaves of plants can be shown to be composed of more than one coloured component by the technique of:", ["Crystallization", "Hydrolysis", "Chromatography", "Sublimation"], 2, "Chromatography separates the different pigments present in chlorophyll."],
+["Which of the following is a physical change?", ["Freezing ice cream", "Dissolving calcium in water", "Burning kerosene", "Exposing white phosphorus to air"], 0, "Freezing is a physical change because no new substance is formed. It involves a change of state."],
+["The dissolution of common salt in water is a physical change because:", ["The salt can be obtained by crystallization", "The salt can be recovered by evaporation of water", "Heat is not generated during mixing", "The solution will not boil at 100°C"], 1, "Dissolving common salt in water is reversible. The water can be evaporated to recover the original salt."],
+["In which of the following processes can a mixture of liquids be separated based on differences in their boiling points?", ["Filtration", "Sublimation", "Fractional distillation", "Decantation"], 2, "Fractional distillation separates miscible liquids based on differences in their boiling points."],
+["The difference between chemical and physical changes is that in a chemical change:", ["Heat is supplied", "A new substance is formed", "Oxygen is consumed", "A reversible process occurs"], 1, "A chemical change produces one or more new substances with properties different from those of the original substances."],
+["A mixture of oil and water can be separated through the use of:", ["Filter paper", "Separating funnel", "Centrifugation", "Distillation"], 1, "Oil and water are immiscible liquids. They form separate layers and can be separated using a separating funnel."],
+["Which of the following is the most suitable method for separating different coloured pigments in plant leaves?", ["Filtration", "Evaporation", "Chromatography", "Decantation"], 2, "Chromatography separates different coloured pigments according to their different rates of movement."],
+["A mixture of sand, ammonium chloride and sodium chloride can be separated by first removing ammonium chloride through sublimation. The remaining mixture is then treated with water, filtered and evaporated. The purpose of adding water is to:", ["Dissolve the sand", "Dissolve the sodium chloride", "Sublime the sodium chloride", "Decompose the sand"], 1, "Sodium chloride is soluble in water, whereas sand is insoluble. Filtration separates the sand from the salt solution."],
+["Which of the following statements correctly describes the melting point of a pure solid?", ["It melts over a wide range of temperature", "It melts over a narrow range of temperature", "It always melts below 0°C", "It has no definite melting point"], 1, "A pure solid has a sharp and definite melting point, unlike an impure solid, which usually melts over a wider temperature range."]
+];
+var QUESTIONS = RAW.map(function(r){ return {q:r[0], o:r[1], a:r[2], e:r[3]||""}; });
+var SUBJ = [['Biology',0,25],['Physics',25,50],['English Language',50,75],['Chemistry',75,100]];
+function subj(i){ for(var k=0;k<SUBJ.length;k++){ if(i>=SUBJ[k][1] && i<SUBJ[k][2]) return SUBJ[k][0]; } return ''; }
+var UNUSED_SAMPLES = [
+  {q:"Sample: Which organelle is known as the powerhouse of the cell?", o:["Nucleus","Mitochondrion","Ribosome","Golgi body"], a:1},
+  {q:"Sample: The basic unit of life is the", o:["Tissue","Organ","Cell","Organism"], a:2},
+  {q:"Sample: Which of these is a vector quantity?", o:["Speed","Mass","Velocity","Time"], a:2}
+];
+// ==================================================
+
+var L = ["A","B","C","D","E"], N = QUESTIONS.length;
+var ans = new Array(N).fill(null), flg = new Array(N).fill(false), cur = 0, left = MINUTES*60, tick = null, name = "", done = false, running = false;
+var $ = function(id){return document.getElementById(id)};
+$("ttl").textContent = TITLE;
+$("meta").textContent = N + " questions · " + MINUTES + " minutes";
+
+function fmt(s){var m=Math.floor(s/60),r=s%60;return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0")}
+
+async function startTest(){
+  if(closedInfo().closed){ applyGate(); return; }
+  name = ($("nm").value.trim() || "Candidate").slice(0,60);
+  $("board").classList.add("hide");
+  $("start").classList.add("hide"); $("exam").classList.remove("hide");
+  $("who").textContent = name; running = true;
+  show(0);
+  var end = Date.now() + left*1000;
+  tick = setInterval(function(){
+    left = Math.max(0, Math.round((end-Date.now())/1000));
+    $("tm").textContent = fmt(left);
+    $("tm").className = "timer" + (left<=600?" low":"");
+    if(left===0) finish();
+  },500);
+  $("tm").textContent = fmt(left);
+};
+
+var lastIn = SUBJ.map(function(S){ return S[1]; }), lastShown = -1, popKey = "";
+function sIdx(i){ for(var k=0;k<SUBJ.length;k++){ if(i>=SUBJ[k][1] && i<SUBJ[k][2]) return k; } return 0; }
+function pick(i, k){ ans[i] = (ans[i]===k ? null : k); popKey = ans[i]===null ? "" : i+":"+k; show(i); }
+function show(i){
+  var changed = i !== lastShown; lastShown = i; cur = i;
+  var Q = QUESTIONS[i], si = sIdx(i), S = SUBJ[si]; lastIn[si] = i;
+  var nAns = ans.filter(function(a){return a!==null}).length;
+  $("prog").textContent = "Answered " + nAns + " of " + N;
+  var qh = $("qh"); qh.innerHTML = ""; qh.appendChild(el("span",null,S[0])); qh.appendChild(el("span",null,"Question " + (i-S[1]+1) + " of " + (S[2]-S[1])));
+  $("qt").textContent = Q.q;
+  var box = $("ops"); box.innerHTML = "";
+  Q.o.forEach(function(t,k){
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "opt" + (ans[i]===k?" sel":"") + (popKey===i+":"+k?" pop":"");
+    b.setAttribute("role","radio"); b.setAttribute("aria-checked", String(ans[i]===k));
+    var s = document.createElement("b"); s.textContent = L[k];
+    var x = document.createElement("span"); x.textContent = t;
+    b.appendChild(s); b.appendChild(x);
+    b.onclick = function(){ pick(i, k); };
+    box.appendChild(b);
+  });
+  popKey = "";
+  $("bar").style.width = Math.round(nAns/N*100) + "%";
+  $("prev").disabled = i===0; $("next").disabled = i===N-1;
+  $("flag").textContent = flg[i] ? "⚑ Unflag" : "⚑ Flag";
+  if(changed){ var c = $("qcard"); c.classList.remove("enter"); void c.offsetWidth; c.classList.add("enter"); }
+  tabs(); pal();
+}
+function tabs(){
+  var t = $("tabs"), sl = $("slist"); t.innerHTML = ""; sl.innerHTML = "";
+  SUBJ.forEach(function(S,k){
+    var n = 0; for(var j=S[1];j<S[2];j++){ if(ans[j]!==null) n++; }
+    var tot = S[2]-S[1], on = k===sIdx(cur);
+    var b = document.createElement("button"); b.type = "button"; b.className = "tab" + (on?" on":"");
+    b.appendChild(el("span",null,S[0])); b.appendChild(el("small",null,n + "/" + tot));
+    b.onclick = function(){ show(lastIn[k]); window.scrollTo(0,0); };
+    t.appendChild(b);
+    var c = document.createElement("button"); c.type = "button"; c.className = "sub" + (on?" on":"");
+    var r2 = el("div","r2"); r2.appendChild(el("span",null,S[0])); r2.appendChild(el("span",null,n + "/" + tot));
+    var br = el("div","sbar"), bi = el("i"); bi.style.width = Math.round(n/tot*100) + "%"; br.appendChild(bi);
+    c.appendChild(r2); c.appendChild(br);
+    c.onclick = function(){ show(lastIn[k]); window.scrollTo(0,0); };
+    sl.appendChild(c);
+  });
+  var on2 = t.querySelector(".on"); if(on2) t.scrollLeft = Math.max(0, on2.offsetLeft - 14);
+}
+function pal(){
+  var p = $("pal"); p.innerHTML = "";
+  var S = SUBJ[sIdx(cur)];
+  for(var i=S[1];i<S[2];i++){
+    (function(i){
+      var b = document.createElement("button"); b.type = "button";
+      b.textContent = i-S[1]+1;
+      b.className = (ans[i]!==null?"done ":"") + (flg[i]?"flg ":"") + (i===cur?"cur":"");
+      b.onclick = function(){ show(i); window.scrollTo(0,0); };
+      p.appendChild(b);
+    })(i);
+  }
+  var a = ans.filter(function(x){return x!==null}).length, f = flg.filter(Boolean).length;
+  $("lgA").textContent = a; $("lgU").textContent = N-a; $("lgF").textContent = f;
+}
+$("prev").onclick = function(){ show(cur-1); };
+$("next").onclick = function(){ show(cur+1); };
+$("flag").onclick = function(){ flg[cur] = !flg[cur]; show(cur); };
+$("sub").onclick = function(){
+  var un = ans.filter(function(a){return a===null}).length;
+  $("dlgmsg").textContent = un ? "You have " + un + " unanswered question" + (un>1?"s":"") + ". Submit anyway?" : "Submit your test now?";
+  $("dlg").classList.remove("hide");
+};
+$("dlgno").onclick = function(){ $("dlg").classList.add("hide"); };
+$("dlgyes").onclick = function(){ finish(); };
+
+function finish(){
+  if(done) return; done = true; running = false;
+  clearInterval(tick);
+  $("dlg").classList.add("hide");
+  $("exam").classList.add("hide");
+  var sc = 0; QUESTIONS.forEach(function(q,i){ if(ans[i]===q.a) sc++; });
+  var pct = Math.round(sc/N*100);
+  var r = $("res"); r.classList.remove("hide"); r.innerHTML = "";
+  var c = document.createElement("div"); c.className = "card";
+  var h = document.createElement("h1"); h.textContent = "Result: " + name;
+  var s = document.createElement("div"); s.className = "score"; s.textContent = sc + " / " + N + " (" + pct + "%)";
+  var d = document.createElement("div"); d.className = "mute";
+  d.textContent = "Time used: " + fmt(MINUTES*60-left) + " · Unanswered: " + ans.filter(function(a){return a===null}).length;
+  var mt = document.createElement("div"); mt.className = "meter"; var mi = document.createElement("i"); mi.style.width = "0%"; setTimeout(function(){ mi.style.width = pct + "%"; }, 80); mt.appendChild(mi);
+  c.appendChild(h); c.appendChild(s); c.appendChild(mt); c.appendChild(d); countUp(s, sc, N, pct);
+  var bd = document.createElement("div"); bd.className = "breakdown";
+  SUBJ.forEach(function(S){ var n = 0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } var row = document.createElement("div"); row.className = "sb"; var l1 = document.createElement("span"); l1.textContent = S[0]; var l2 = document.createElement("span"); l2.textContent = n + " / " + (S[2]-S[1]); var br = document.createElement("div"); br.className = "sbar"; var bi = document.createElement("i"); bi.style.width = Math.round(n/(S[2]-S[1])*100) + "%"; br.appendChild(bi); row.appendChild(l1); row.appendChild(l2); row.appendChild(br); bd.appendChild(row); });
+  c.appendChild(bd);
+  var lines = ["Highly Exceptional Tutorial CBT", "Name: " + name, "Score: " + sc + "/" + N + " (" + pct + "%)"];
+  SUBJ.forEach(function(S){ var n = 0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } lines.push(S[0] + ": " + n + "/" + (S[2]-S[1])); });
+  lines.push("Time used: " + fmt(MINUTES*60-left));
+  if(leftPage) lines.push("ENDED EARLY: left the test page twice (" + fmt(left) + " of time was remaining)");
+  var txt = lines.join("\n");
+  var ta = document.createElement("textarea"); ta.readOnly = true; ta.value = txt; ta.rows = lines.length;
+  ta.style.cssText = "width:100%;margin-top:12px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)";
+  var cp = document.createElement("button"); cp.className = "pri"; cp.textContent = "Copy result to send to your tutor"; cp.style.marginTop = "8px";
+  cp.onclick = function(){ ta.select(); try{ document.execCommand("copy"); cp.textContent = "Copied ✓"; }catch(e){} try{ navigator.clipboard.writeText(txt).then(function(){ cp.textContent = "Copied ✓"; }); }catch(e2){} };
+  var wa = document.createElement("a"); wa.href = "https://wa.me/message/HJLFAXHT4DUPE1"; wa.onclick = function(){ ta.select(); try{ document.execCommand("copy"); }catch(e){} try{ navigator.clipboard.writeText(txt); }catch(e2){} }; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "Copy result & open WhatsApp";
+  wa.style.cssText = "display:inline-block;margin:8px 0 0 8px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none";
+  var shb = document.createElement("button"); shb.className = "pri"; shb.textContent = "Share my result"; shb.style.cssText = "margin:8px 0 0 8px";
+  shb.onclick = function(){
+    if(navigator.share){ navigator.share({title:"My CBT result", text:txt}).catch(function(){}); }
+    else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
+  };
+  c.appendChild(ta); c.appendChild(cp); c.appendChild(shb); c.appendChild(wa);
+  var sv = document.createElement("div"); sv.className = "mute"; sv.style.marginTop = "10px"; sv.textContent = "Saving your result…"; c.appendChild(sv);
+  saveResult({name:name, sc:sc, total:N, pct:pct, subjects:lines.slice(3,3+SUBJ.length).join(" · "), time:fmt(MINUTES*60-left), secs:MINUTES*60-left, auto:leftPage, early:leftPage, at:Date.now()}, sv);
+  if(leftPage){ var w = document.createElement("div"); w.className = "alert"; w.textContent = "⚠ Test ended early: you left the test page twice, so it was submitted automatically before the time was up (" + fmt(left) + " remaining)."; c.appendChild(w); }
+  var rb = document.createElement("button"); rb.textContent = "Retake test"; rb.style.marginTop = "12px"; rb.onclick = function(){ location.reload(); };
+  c.appendChild(rb); r.appendChild(c);
+  var rc = document.createElement("div"); rc.className = "card";
+  var rh = document.createElement("h1"); rh.textContent = "Review"; rc.appendChild(rh);
+  QUESTIONS.forEach(function(q,i){
+    var v = document.createElement("div"); v.className = "rev";
+    var t = document.createElement("div"); t.textContent = (i+1) + ". " + q.q; t.style.fontWeight = "600";
+    var y = document.createElement("div");
+    var ok = ans[i]===q.a;
+    y.className = ok ? "ok" : "bad";
+    y.textContent = "Your answer: " + (ans[i]===null ? "None" : L[ans[i]] + ". " + q.o[ans[i]]) + (ok ? " ✓" : " ✗");
+    v.appendChild(t); v.appendChild(y);
+    if(!ok){ var k = document.createElement("div"); k.className = "mute"; k.textContent = "Correct answer: " + L[q.a] + ". " + q.o[q.a]; v.appendChild(k); }
+    if(q.e){ var ex = el("div","exp"); ex.appendChild(el("b",null,"Explanation: ")); ex.appendChild(document.createTextNode(q.e)); v.appendChild(ex); }
+    rc.appendChild(v);
+  });
+  r.appendChild(rc); window.scrollTo(0,0);
+}
+
+function cancelTest(){
+  if(!running || done) return;
+  done = true; running = false; clearInterval(tick);
+  $("dlg").classList.add("hide"); $("exam").classList.add("hide");
+  var r = $("res"); r.classList.remove("hide"); r.innerHTML = "";
+  var c = document.createElement("div"); c.className = "card";
+  var h = document.createElement("h1"); h.textContent = "Test cancelled";
+  var p = document.createElement("p"); p.className = "mute";
+  p.textContent = "You left the test page, so your attempt was cancelled and no score was recorded.";
+  var b = document.createElement("button"); b.className = "pri"; b.textContent = "Start again"; b.onclick = function(){ location.reload(); };
+  c.appendChild(h); c.appendChild(p); c.appendChild(b); r.appendChild(c);
+}
+var leftPage = false;
+var leaves = 0, warnPending = false;
+function autoSubmit(){ if(!running || done) return; leftPage = true; finish(); }
+function onLeave(){
+  if(!running || done) return;
+  leaves++;
+  if(leaves >= 2){ autoSubmit(); } else { warnPending = true; }
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){ onLeave(); }
+  else if(warnPending && running && !done){ warnPending = false; $("warn").classList.remove("hide"); }
+});
+window.addEventListener("pagehide", function(){ if(running && !done && leaves >= 1) autoSubmit(); });
+$("warnok").onclick = function(){ $("warn").classList.add("hide"); };
+
+async function saveResult(rec, note){
+  try{
+    var db = await claude.use("db"), user = await claude.use("user");
+    var id = user ? await user.id() : null;
+    if(!db || !id){ note.textContent = "Result not saved (no connection to the database). Send the text above to your tutor."; return; }
+    var ref = db.doc("results/" + id), prev = await ref.get(), h = [];
+    if(prev.exists){ var pd = prev.data(); if(pd && Array.isArray(pd.history)) h = pd.history.slice(); }
+    h.push({sc:rec.sc, pct:rec.pct, at:rec.at, secs:rec.secs, early:!!rec.early});
+    var b = null;
+    h.forEach(function(x){ if(x.early) return; var xs = x.secs==null ? 1e9 : x.secs; if(!b || x.sc>b.sc || (x.sc===b.sc && xs<b.s)) b = {sc:x.sc, pct:x.pct, s:xs}; });
+    var extra = {history:h, attempts:h.length, uid:id, bestSc:b?b.sc:null, bestPct:b?b.pct:null, bestSecs:b&&b.s<1e9?b.s:null};
+    await ref.set(Object.assign({}, rec, extra));
+    note.textContent = "Your result has been saved for your tutor ✓";
+  }catch(e){ note.textContent = "Could not save your result (" + ((e && e.code) || "error") + "). Send the text above to your tutor."; }
+}
+
+(async function(){
+  try{ var user = await claude.use("user"); if(!user) return; if(await user.canEdit()){ $("own").classList.remove("hide"); $("adm").classList.remove("hide"); } }catch(e){}
+})();
+$("ownbtn").onclick = async function(){
+  var box = $("ownlist"); box.textContent = "Loading…";
+  try{
+    var db = await claude.use("db"), snap = await db.collection("results").get();
+    var rows = snap.docs.map(function(d){ return Object.assign({}, d.data(), {docId:d.id}); });
+    rows.sort(function(a,b){ return (b.sc||0) - (a.sc||0); });
+    box.innerHTML = "";
+    if(!rows.length){ box.textContent = "No results yet."; return; }
+    rows.forEach(function(r,i){
+      var row = document.createElement("div"); row.className = "rev";
+      row.textContent = (i+1) + ". " + r.name + " — " + r.sc + "/" + r.total + " (" + r.pct + "%) · " + (r.subjects||"") + " · time " + (r.time||"") + " · attempts: " + (r.attempts||1) + (r.early || r.auto ? " · ENDED EARLY" : "");
+      row.appendChild(delButton(r)); box.appendChild(row);
+    });
+  }catch(e){ box.textContent = "Could not load results."; }
+};
+/* ===== Admin: delete saved results ===== */
+function askDelete(text, needTick){
+  return new Promise(function(done){
+    $("askmsg").textContent = text; $("askchk").checked = false;
+    $("askrow").classList.toggle("hide", !needTick); $("askyes").disabled = !!needTick;
+    $("askchk").onchange = function(){ $("askyes").disabled = !this.checked; };
+    function close(v){ $("ask").classList.add("hide"); done(v); }
+    $("askno").onclick = function(){ close(false); };
+    $("askyes").onclick = function(){ close(true); };
+    $("ask").classList.remove("hide");
+  });
+}
+function delButton(r, reload){
+  var b = el("button","del","Delete"); b.type = "button";
+  b.onclick = function(){ deleteResult(r, b, reload); };
+  return b;
+}
+function delError(e){ return "Could not delete (" + ((e && e.code) || "error") + "). Check the Firestore rules allow admins to delete results."; }
+async function deleteResult(r, btn, reload){
+  if(!(await askDelete("Delete the saved result and attempt history for " + (r.name||"this student") + "? This cannot be undone.", false))) return;
+  var msg = $("delmsg"); btn.disabled = true; msg.textContent = "Deleting…";
+  try{
+    var db = await claude.use("db"); await db.doc("results/" + r.docId).delete();
+    await $(reload||"ownbtn").onclick();
+    var onBoard = BOARD && BOARD.top && BOARD.top.some(function(x){ return x.uid===r.docId; });
+    msg.textContent = "Result deleted." + (onBoard ? " This student is still on the announced top three. Click Remove announcement or announce again." : "");
+  }catch(e){ btn.disabled = false; msg.textContent = delError(e); }
+}
+$("delall").onclick = async function(){
+  var b = this, msg = $("delmsg");
+  if(!(await askDelete("Delete EVERY saved result and the announced top three?", true))){ msg.textContent = "Cancelled. Nothing was deleted."; return; }
+  b.disabled = true; msg.textContent = "Deleting…";
+  var n = 0;
+  try{
+    var db = await claude.use("db"), snap = await db.collection("results").get();
+    for(var i=0;i<snap.docs.length;i++){ await db.doc("results/" + snap.docs[i].id).delete(); n++; }
+    await db.doc("board/top3").set({visible:false, at:Date.now(), top:[]}); BOARD = null; drawBoard();
+    $("ownlist").textContent = ""; $("csvbox").classList.add("hide"); $("csvbox").value = "";
+    msg.textContent = "Deleted " + n + " result" + (n===1?"":"s") + ".";
+  }catch(e){ msg.textContent = (n ? "Deleted " + n + " before stopping. " : "") + delError(e); }
+  b.disabled = false;
+};
+$("csvbtn").onclick = async function(){
+  var ta = $("csvbox"); ta.classList.remove("hide"); ta.value = "Loading…";
+  try{
+    var db = await claude.use("db"), snap = await db.collection("results").get();
+    var rows = snap.docs.map(function(d){ return d.data(); });
+    rows.sort(function(a,b){ return (b.sc||0) - (a.sc||0); });
+    var q = function(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var out = ["Name,Score,Total,Percent,Subjects,Time,Attempts,Ended early"];
+    rows.forEach(function(r){ out.push([q(r.name), r.sc, r.total, r.pct, q(r.subjects), q(r.time), r.attempts||1, r.auto ? "Yes" : "No"].join(",")); });
+    ta.value = out.join("\n"); ta.select();
+    try{ document.execCommand("copy"); }catch(e1){}
+    try{ navigator.clipboard.writeText(ta.value); }catch(e2){}
+  }catch(e){ ta.value = "Could not load results."; }
+};
+
+/* ===== Opening hours, leaderboard ===== */
+$("go").onclick = async function(){
+  var b = this; b.disabled = true; b.textContent = "Checking…";
+  var fresh = false; try{ fresh = await loadShared(); }catch(e){}
+  b.disabled = false; b.textContent = "Start test";
+  if(window.__fbConfigured && !fresh){ schedOK = false; applyGate(); return; }
+  if(closedInfo().closed){ applyGate(); return; }
+  startTest();
+};
+function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+var DEFAULT_SCHED = {daily:{on:true,close:"22:00",open:"06:00"}, once:{on:false,from:"",to:""}, override:"auto"};
+function cleanSched(v){
+  var tm=/^([01]\d|2[0-3]):[0-5]\d$/, dt=/^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/, d=(v&&v.daily)||{}, o=(v&&v.once)||{};
+  return {daily:{on:d.on===true, close:tm.test(d.close)?d.close:"22:00", open:tm.test(d.open)?d.open:"06:00"},
+    once:{on:o.on===true && dt.test(o.from) && dt.test(o.to), from:dt.test(o.from)?o.from:"", to:dt.test(o.to)?o.to:""},
+    override:(v&&(v.override==="closed"||v.override==="open"))?v.override:"auto"};
+}
+var SCHED = DEFAULT_SCHED, BOARD = null, MYID = null, schedLoaded = false, schedOK = false;
+function watNow(){ return new Date(Date.now()+3600000); }
+function stampOf(d){ return d.toISOString().slice(0,16); }
+function hm(t){ var p=(t||"00:00").split(":"); return (+p[0]||0)*60+(+p[1]||0); }
+function clock12(t){ var m=hm(t), h=Math.floor(m/60); return ((h%12)||12)+":"+String(m%60).padStart(2,"0")+(h<12?" AM":" PM"); }
+function closedInfo(){
+  var w = watNow(), reopen = null, closed = false, d = SCHED.daily, o2 = SCHED.once;
+  if(window.__fbConfigured && !schedOK) return {closed:true, reopen:null, w:w, unknown:true};
+  if(SCHED.override==="open") return {closed:false, reopen:null, w:w};
+  if(SCHED.override==="closed") return {closed:true, reopen:null, w:w};
+  if(d && d.on){
+    var m = w.getUTCHours()*60+w.getUTCMinutes(), c = hm(d.close), o = hm(d.open);
+    var isC = c===o ? false : (c>o ? (m>=c || m<o) : (m>=c && m<o));
+    if(isC){ closed = true; reopen = new Date(w); reopen.setUTCHours(Math.floor(o/60), o%60, 0, 0); if(reopen<=w) reopen.setUTCDate(reopen.getUTCDate()+1); }
+  }
+  if(o2 && o2.on && o2.from && o2.to){
+    var nw = stampOf(w);
+    if(nw>=o2.from && nw<o2.to){ closed = true; var t2 = new Date(o2.to+":00Z"); if(!reopen || t2>reopen) reopen = t2; }
+  }
+  return {closed:closed, reopen:reopen, w:w};
+}
+function applyGate(){
+  var c = closedInfo(), d = SCHED.daily;
+  $("hrs").textContent = (d && d.on) ? "Open hours: closed daily from " + clock12(d.close) + " to " + clock12(d.open) + " (Nigeria time)." : "";
+  var st = $("admstat"); if(st) st.textContent = "Right now: " + (c.closed ? "Closed" : "Open") + (SCHED.override==="closed" ? " (closed by admin)" : SCHED.override==="open" ? " (opened by admin, schedule ignored)" : " (following schedule)");
+  if(running || done){ $("chk").classList.add("hide"); return; }
+  $("chk").classList.toggle("hide", schedLoaded);
+  $("start").classList.toggle("hide", c.closed || !schedLoaded);
+  $("closed").classList.toggle("hide", !(c.closed && schedLoaded));
+  $("retry").classList.toggle("hide", !(c.closed && c.unknown));
+  if(c.closed && !c.reopen){ $("cd").textContent = ""; $("reopen").textContent = c.unknown ? "We cannot check the opening hours right now. Check your internet connection and wait, this page will keep trying." : "The site will reopen when your tutor opens it."; }
+  if(c.closed && c.reopen){
+    var sec = Math.max(0, Math.round((c.reopen-c.w)/1000)), h = Math.floor(sec/3600);
+    $("cd").textContent = String(h).padStart(2,"0")+":"+fmt(sec%3600);
+    var ds = c.reopen.toISOString().slice(0,10), same = ds===c.w.toISOString().slice(0,10);
+    $("reopen").textContent = "Reopens at " + clock12(stampOf(c.reopen).slice(11)) + (same ? "" : " on " + c.reopen.toUTCString().slice(0,16)) + " (Nigeria time)";
+  }
+}
+function podiumText(b){
+  var L2 = ["Highly Exceptional Tutorial CBT - Top 3"];
+  b.top.forEach(function(x,i){ L2.push((i+1) + ". " + x.name + " - " + x.sc + "/" + x.total + " (" + x.pct + "%)"); });
+  return L2.join("\n");
+}
+function drawBoard(){
+  var box = $("board"); box.innerHTML = "";
+  if(!BOARD || !BOARD.top || !BOARD.top.length || running){ box.classList.add("hide"); return; }
+  box.classList.remove("hide");
+  var card = el("div","card"); card.appendChild(el("h1",null,"Top three"));
+  card.appendChild(el("div","mute","Announced " + new Date(BOARD.at||Date.now()).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}) + ". Ranked by best score, then fastest time."));
+  var pod = el("div","podium"), me = -1;
+  [1,0,2].forEach(function(i){
+    var x = BOARD.top[i]; if(!x) return;
+    var you = MYID && x.uid && x.uid===MYID; if(you) me = i+1;
+    var col = el("div","pcol p"+(i+1)+(you?" you":""));
+    var n = el("div","pn",x.name); if(you) n.appendChild(el("span","tag","You"));
+    col.appendChild(n); col.appendChild(el("div","ps",x.sc+"/"+x.total+" · "+x.pct+"%"));
+    if(x.time) col.appendChild(el("div","ps","Time "+x.time));
+    col.appendChild(el("div","pb",String(i+1))); pod.appendChild(col);
+  });
+  card.appendChild(pod);
+  if(me>0) card.appendChild(el("div","ok","Congratulations! You placed #" + me + "."));
+  var sh = el("button",null,"Share the top three"); sh.style.marginTop = "12px";
+  sh.onclick = function(){ var t = podiumText(BOARD); if(navigator.share){ navigator.share({title:"HET CBT top three", text:t}).catch(function(){}); } else { window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener"); } };
+  card.appendChild(sh); box.appendChild(card);
+}
+function fillSched(){
+  var d = SCHED.daily||{}, o = SCHED.once||{};
+  $("dOn").checked = !!d.on; $("dClose").value = d.close||"22:00"; $("dOpen").value = d.open||"06:00";
+  $("oOn").checked = !!o.on; $("oFrom").value = o.from||""; $("oTo").value = o.to||"";
+}
+async function loadShared(){
+  var ok = false;
+  try{
+    var u = await claude.use("user"); if(u && !MYID) MYID = await u.id();
+    var db = await claude.use("db"); if(!db){ schedLoaded = true; applyGate(); return false; }
+    var sd = await db.doc("config/schedule").get();
+    if(sd.exists){ var v = sd.data(); if(v && v.daily) SCHED = cleanSched(v); }
+    schedOK = true; ok = true;
+    var bd = await db.doc("board/top3").get();
+    BOARD = (bd.exists && bd.data() && bd.data().visible) ? bd.data() : null;
+  }catch(e){}
+  schedLoaded = true;
+  applyGate(); drawBoard(); fillSched();
+  return ok;
+}
+applyGate(); loadShared();
+$("retry").onclick = async function(){
+  var b = this;
+  /* if Firebase itself never loaded, only a page reload can fetch it again */
+  if(!window.HETAUTH){ location.reload(); return; }
+  b.disabled = true; b.textContent = "Checking…";
+  await Promise.race([loadShared(), new Promise(function(r){ setTimeout(r, 10000); })]);
+  b.disabled = false; b.textContent = "Retry";
+};
+setTimeout(function(){ if(!schedLoaded){ schedLoaded = true; applyGate(); } }, 7000);
+setInterval(applyGate, 1000);
+setInterval(function(){ if(!running && !done) loadShared(); }, 60000);
+setInterval(function(){ if(!running && !done && !schedOK && window.__fbConfigured) loadShared(); }, 5000);
+
+/* tutor: leaderboard + hours */
+function topFrom(rows){
+  var list = rows.map(function(r){
+    var sc = r.bestSc!=null ? r.bestSc : ((r.early||r.auto) ? null : r.sc);
+    var secs = r.bestSecs!=null ? r.bestSecs : (r.secs!=null ? r.secs : 1e9);
+    return {uid:r.uid||null, name:r.name||"Candidate", sc:sc, total:r.total, pct:r.bestPct!=null?r.bestPct:r.pct, secs:secs};
+  }).filter(function(x){ return x.sc!=null; });
+  list.sort(function(a,b){ return (b.sc-a.sc) || (a.secs-b.secs); });
+  return list.slice(0,3).map(function(x){ return {uid:x.uid, name:x.name, sc:x.sc, total:x.total, pct:x.pct, time:x.secs<1e9?fmt(x.secs):""}; });
+}
+async function loadTop(){
+  var db = await claude.use("db"), snap = await db.collection("results").get();
+  return topFrom(snap.docs.map(function(d){ return Object.assign({uid:d.id}, d.data()); }));
+}
+$("prevtop").onclick = async function(){
+  var box = $("ownlist"); box.textContent = "Loading…";
+  try{
+    var t = await loadTop(); box.innerHTML = "";
+    if(!t.length){ box.textContent = "No eligible results yet."; return; }
+    t.forEach(function(x,i){ var row = el("div","rev",(i+1)+". "+x.name+" — "+x.sc+"/"+x.total+" ("+x.pct+"%)"+(x.time?" · "+x.time:"")); row.appendChild(delButton({docId:x.uid, name:x.name}, "prevtop")); box.appendChild(row); });
+  }catch(e){ box.textContent = "Could not load results."; }
+};
+$("annc").onclick = async function(){
+  var box = $("ownlist"); box.textContent = "Announcing…";
+  try{
+    var t = await loadTop(); if(!t.length){ box.textContent = "No eligible results to announce yet."; return; }
+    var db = await claude.use("db"), rec = {visible:true, at:Date.now(), top:t};
+    await db.doc("board/top3").set(rec); BOARD = rec; drawBoard();
+    box.textContent = "Announced. Students will see the top three on this page.";
+  }catch(e){ box.textContent = "Could not announce (" + ((e && e.code) || "error") + ")."; }
+};
+$("unannc").onclick = async function(){
+  try{ var db = await claude.use("db"); await db.doc("board/top3").set({visible:false, at:Date.now(), top:[]}); BOARD = null; drawBoard(); $("ownlist").textContent = "Announcement removed."; }
+  catch(e){ $("ownlist").textContent = "Could not remove the announcement."; }
+};
+
+/* ===== Admin hours ===== */
+async function saveSched(v, okMsg){
+  var msg = $("schmsg");
+  try{
+    var u = await claude.use("user"); if(!u || !(await u.canEdit())){ msg.textContent = "Only admins can change the hours."; return; }
+    var db = await claude.use("db"); v = cleanSched(v); await db.doc("config/schedule").set(v);
+    SCHED = v; applyGate(); fillSched(); msg.textContent = okMsg;
+  }catch(e){ msg.textContent = "Could not save (" + ((e && e.code) || "error") + "). Check that you have edit access."; }
+}
+function formSched(){ return {daily:{on:$("dOn").checked, close:$("dClose").value, open:$("dOpen").value}, once:{on:$("oOn").checked, from:$("oFrom").value, to:$("oTo").value}, override:SCHED.override}; }
+$("schsave").onclick = function(){
+  var v = formSched();
+  if(v.once.on && (!v.once.from || !v.once.to || v.once.to<=v.once.from)){ $("schmsg").textContent = "Choose a start and an end for the one-off closing, with the end after the start."; return; }
+  saveSched(v, "Schedule saved.");
+};
+$("ovClosed").onclick = function(){ var v = formSched(); v.override = "closed"; saveSched(v, "Site closed. Students cannot start a test."); };
+$("ovOpen").onclick = function(){ var v = formSched(); v.override = "open"; saveSched(v, "Site opened. The schedule is ignored until you choose Follow schedule."); };
+$("ovAuto").onclick = function(){ var v = formSched(); v.override = "auto"; saveSched(v, "The site now follows the schedule."); };
+
+/* ===== Calculator (no eval: own parser) ===== */
+var deg = true, cEx = "", fresh = false;
+function calcEval(src){
+  var s = src.replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-").replace(/π/g,"pi").replace(/√\(/g,"sqrt("), i = 0;
+  function bad(){ throw new Error("x"); }
+  function expr(){ var v = term(); while(s[i]==="+" || s[i]==="-"){ var o = s[i++], r = term(); v = o==="+" ? v+r : v-r; } return v; }
+  function term(){ var v = unary(); while(s[i]==="*" || s[i]==="/" || s[i]==="(" || /[a-z]/.test(s[i]||"")){ var o = "*"; if(s[i]==="*" || s[i]==="/") o = s[i++]; var r = unary(); if(o==="/" && r===0) bad(); v = o==="*" ? v*r : v/r; } return v; }
+  function unary(){ if(s[i]==="-"){ i++; return -unary(); } if(s[i]==="+"){ i++; return unary(); } return pw(); }
+  function pw(){ var b = post(); if(s[i]==="^"){ i++; return Math.pow(b, unary()); } return b; }
+  function post(){ var v = prim(); while(s[i]==="%"){ i++; v = v/100; } return v; }
+  function prim(){
+    if(s[i]==="("){ i++; var v = expr(); if(s[i]!==")") bad(); i++; return v; }
+    var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if(m){ i += m[0].length; return parseFloat(m[0]); }
+    m = /^[a-z]+/.exec(s.slice(i)); if(!m) bad();
+    var n = m[0]; i += n.length; if(n==="pi") return Math.PI;
+    if(s[i]!=="(") bad(); i++; var a = expr(); if(s[i]!==")") bad(); i++;
+    var k = Math.PI/180, t = deg ? a*k : a;
+    switch(n){ case "sin": return Math.sin(t); case "cos": return Math.cos(t); case "tan": return Math.tan(t); case "log": return Math.log10(a); case "ln": return Math.log(a); case "sqrt": return Math.sqrt(a); }
+    bad();
+  }
+  var r = expr(); if(i!==s.length || !isFinite(r)) bad();
+  if(Math.abs(r) < 1e-12) r = 0;
+  return String(parseFloat(r.toPrecision(12)));
+}
+(function(){
+  var K = [["sin(","cos(","tan(","log(","ln("],["√(","x²","^","(",")"],["7","8","9","÷","⌫"],["4","5","6","×","C"],["1","2","3","−","%"],["0",".","π","+","="]], box = $("ckeys");
+  K.forEach(function(row){ row.forEach(function(k){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = k;
+    if("÷×−+^%⌫C".indexOf(k)>-1 || k.length>1 && k!=="x²") b.className = "op"; if(k==="=") b.className = "eq";
+    b.onclick = function(){ press(k); }; box.appendChild(b);
+  }); });
+  function show(){ $("cexp").textContent = cEx; }
+  function press(k){
+    var res = $("cres");
+    if(k==="C"){ cEx = ""; res.textContent = "0"; fresh = false; show(); return; }
+    if(k==="⌫"){ cEx = fresh ? "" : cEx.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|.)$/, ""); fresh = false; show(); return; }
+    if(k==="="){ if(!cEx) return; try{ var r = calcEval(cEx); $("cexp").textContent = cEx + " ="; res.textContent = r; cEx = r; fresh = true; }catch(e){ res.textContent = "Error"; cEx = ""; fresh = false; } return; }
+    var t = k==="x²" ? "^2" : k;
+    if(fresh && /^[0-9.π(]|^[a-z√]/.test(t)){ cEx = ""; }
+    fresh = false; if(cEx.length < 120) cEx += t; show();
+    try{ res.textContent = calcEval(cEx); }catch(e){}
+  }
+  $("calcbtn").onclick = function(){ $("calc").classList.toggle("hide"); };
+  $("cclose").onclick = function(){ $("calc").classList.add("hide"); };
+  $("cdeg").onclick = function(){ deg = !deg; this.textContent = deg ? "DEG" : "RAD"; };
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") $("calc").classList.add("hide"); });
+  setInterval(function(){ if(!running) $("calc").classList.add("hide"); }, 500);
+})();
+
+/* ===== Admin sign in ===== */
+(async function(){
+  var lk = $("alink"), isAdm = false;
+  await window.__fbReady;
+  if(!window.HETAUTH){ lk.classList.add("hide"); return; }
+  try{ var u = await claude.use("user"); isAdm = !!u && await u.canEdit(); }catch(e){}
+  lk.textContent = isAdm ? "Admin sign out" : "Admin sign in";
+  lk.onclick = function(){
+    if(isAdm){ window.HETAUTH.signOut().then(function(){ location.reload(); }); }
+    else { $("amsg").textContent = ""; $("alog").classList.remove("hide"); $("aem").focus(); }
+  };
+  $("acancel").onclick = function(){ $("alog").classList.add("hide"); };
+  $("alogin").onclick = async function(){
+    var b = this; b.disabled = true; $("amsg").textContent = "Signing in…";
+    try{ await window.HETAUTH.signIn($("aem").value.trim(), $("apw").value); location.reload(); }
+    catch(e){ $("amsg").textContent = "Could not sign in (" + ((e && e.code) || "error") + "). Check the email and password."; b.disabled = false; }
+  };
+})();
+
+/* ===== Little touches ===== */
+function countUp(elm, sc, tot, pct){
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var t0 = performance.now();
+  (function f(t){ var p = Math.min(1,(t-t0)/700); elm.textContent = Math.round(sc*p) + " / " + tot + " (" + Math.round(pct*p) + "%)"; if(p<1) requestAnimationFrame(f); })(t0);
+}
+/* keyboard shortcuts like the real UTME CBT: A-E answer, N next, P previous, F flag */
+document.addEventListener("keydown", function(e){
+  if(!running || done || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(!$("dlg").classList.contains("hide") || !$("warn").classList.contains("hide") || !$("calc").classList.contains("hide")) return;
+  var tg = e.target && e.target.tagName; if(tg==="INPUT" || tg==="TEXTAREA") return;
+  var k = e.key.length===1 ? e.key.toLowerCase() : e.key, Q = QUESTIONS[cur];
+  if(k>="a" && k<="e"){ var idx = k.charCodeAt(0)-97; if(idx<Q.o.length){ if(ans[cur]!==idx) pick(cur, idx); e.preventDefault(); } }
+  else if((k==="n" || k==="ArrowRight") && cur<N-1){ show(cur+1); e.preventDefault(); }
+  else if((k==="p" || k==="ArrowLeft") && cur>0){ show(cur-1); e.preventDefault(); }
+  else if(k==="f"){ flg[cur] = !flg[cur]; show(cur); e.preventDefault(); }
+});
+</script>
+</body></html>
