@@ -2,17 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Highly Exceptional Tutorial – CBT</title>
+<meta name="theme-color" content="#0D1117">
+<script>try{if(localStorage.getItem("het-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f9;--card:#fff;--ink:#14213d;--mute:#5a6578;--pri:#14305f;--pri-ink:#fff;--line:#dce1ea;--ok:#1b7a46;--bad:#b3261e;--flag:#b7791f;--gold:#c8962e;--head:#12284f;--soft:#eef2f9;--shadow:0 1px 2px rgba(20,33,61,.06),0 4px 16px rgba(20,33,61,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1423;--card:#141e33;--ink:#e6ebf4;--mute:#97a3b8;--pri:#6f93ff;--pri-ink:#0a1226;--line:#27324a;--ok:#4cc27a;--bad:#ff8a80;--flag:#e9b25a;--gold:#e0b050;--head:#192a4d;--soft:#1a2640;--shadow:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1423;--card:#141e33;--ink:#e6ebf4;--mute:#97a3b8;--pri:#6f93ff;--pri-ink:#0a1226;--line:#27324a;--ok:#4cc27a;--bad:#ff8a80;--flag:#e9b25a;--gold:#e0b050;--head:#192a4d;--soft:#1a2640;--shadow:none;color-scheme:dark}
+:root{--bg:#0D1117;--card:#161C22;--ink:#F1F5F9;--mute:#A1AAB6;--pri:#2DBB85;--pri-ink:#06140E;--line:#252D36;--ok:#2DBB85;--ok-ink:#06140E;--bad:#EF6464;--flag:#F2B84B;--flag-ink:#2B1D00;--gold:#F2B84B;--head:#123D2D;--soft:#1C242C;--input:#111820;--red:#E5484D;--shadow:none;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#F5F7F8;--card:#FFFFFF;--ink:#17211D;--mute:#5F6F67;--pri:#16865F;--pri-ink:#FFFFFF;--line:#E2E8E5;--ok:#16865F;--ok-ink:#FFFFFF;--bad:#D64545;--flag:#A86B08;--flag-ink:#FFFFFF;--gold:#C98A12;--head:#11734F;--soft:#F0F4F2;--input:#F5F7F8;--red:#C62F3A;--shadow:0 1px 2px rgba(23,33,29,.05);color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:780px;margin:0 auto;padding:14px 14px 40px}
-.brand{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
-.mark{width:42px;height:42px;border-radius:10px;background:var(--head);color:#fff;display:grid;place-items:center;font:700 .95rem/1 "Source Serif 4",Georgia,serif;letter-spacing:.5px;box-shadow:inset 0 -3px 0 var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;padding:14px 2px 16px}
+.mark{width:42px;height:42px;border-radius:10px;background:#2DBB85;color:#0D1117;display:grid;place-items:center;font:700 .95rem/1 "Source Serif 4",Georgia,serif;letter-spacing:.5px;box-shadow:inset 0 -3px 0 #16865F;position:relative;flex:none}
 .bn{font:700 1.05rem/1.2 "Source Serif 4",Georgia,serif}
 .bs{font-size:.8rem;color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -25,9 +26,9 @@ button:active:not(:disabled){transform:translateY(1px)}
 button.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:600}
 button.pri:hover:not(:disabled){filter:brightness(1.08)}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input[type=text]{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0 16px}
-input[type=email],input[type=password]{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input[type=text]{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink);margin:8px 0 16px}
+input[type=email],input[type=password]{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink);margin:8px 0 14px}
 input[type=text]:focus,input[type=email]:focus,input[type=password]:focus{border-color:var(--pri)}
 #start ul{padding-left:20px;margin:0 0 18px}
 #start li{margin-bottom:6px}
@@ -75,7 +76,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .frm{display:grid;gap:10px;margin:10px 0}
 .frm label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500}
-input[type=time],input[type=datetime-local]{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=time],input[type=datetime-local]{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri)}
 .cd{font:700 2.6rem/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;margin:14px 0 6px}
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;margin:20px 0 8px}
@@ -113,7 +114,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri)}
 .opt.pop{animation:pop .22s ease}
 .opt b{transition:background .15s,color .15s,border-color .15s}
 button.pri{transition:filter .15s,transform .1s,box-shadow .15s}
-button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(20,48,95,.28)}
+button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(45,187,133,.28)}
 .timer.low{background:#d93025;color:#fff;animation:pulse 1.6s infinite}
 .meter i,.sbar i{transition:width .8s ease}
 .top{display:block;padding:10px 14px 0}
@@ -130,8 +131,8 @@ button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(20,48,95,.28)}
 .pal{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
 .pal button{padding:10px 0;font-weight:600;border-radius:8px;background:var(--card);transition:transform .1s,background .15s}
 .pal button:active{transform:scale(.94)}
-.pal .done{background:var(--ok);border-color:var(--ok);color:#fff}
-.pal .flg{box-shadow:none;background:var(--flag);border-color:var(--flag);color:#fff}
+.pal .done{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.pal .flg{box-shadow:none;background:var(--flag);border-color:var(--flag);color:var(--flag-ink)}
 .pal .cur{outline:3px solid var(--pri);outline-offset:2px}
 .legend{gap:14px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line);background:var(--card)}
@@ -169,9 +170,46 @@ button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(20,48,95,.28)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Christmas edition ===== */
+.tbtn{margin-left:auto;white-space:nowrap;flex:none;padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--card)}
+#lights{height:5px;margin:2px 2px 0;border-radius:3px;background:repeating-linear-gradient(-45deg,#C62F3A 0 9px,#F1F5F9 9px 18px);opacity:.92;pointer-events:none}
+#snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+body.exam-on #lights,body.exam-on #snow{display:none}
+.xmas{display:flex;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 18px}
+.xi,.xh{flex:none}.xh{margin-left:auto}.xb{min-width:0}
+.xt{font-weight:700}
+.xs{font-size:.85rem;color:var(--mute);font-weight:500;margin-top:1px}
+.pill{display:inline-block;background:var(--head);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700;padding:2px 10px;margin-bottom:8px;letter-spacing:.2px}
+.req{color:var(--red);font-weight:600;font-size:.8rem}
+.xmsg{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);border-left:4px solid var(--red);font-weight:600}
+.rank{font:700 2rem/1.15 "Source Serif 4",Georgia,serif;margin:8px 0 4px}
+.lbrow{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 8px;border-top:1px solid var(--line);font-size:.95rem}
+.lbrow.first{border-top:0}
+.lbrow .rk{font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.lbrow .rk.r1,.lbrow .rk.r2,.lbrow .rk.r3{width:26px;height:26px;line-height:26px;border-radius:50%;color:#14213d;justify-self:center}
+.lbrow .rk.r1{background:#D9A93C}.lbrow .rk.r2{background:#B4BDCA}.lbrow .rk.r3{background:#CF9566}
+.lbrow .nm{overflow-wrap:anywhere;font-weight:600}
+.lbrow .sc{font-weight:600;font-variant-numeric:tabular-nums}
+.lbrow .tm{color:var(--mute);font-size:.82rem;font-variant-numeric:tabular-nums}
+.lbrow.me{background:var(--soft);border-radius:8px;box-shadow:inset 0 0 0 1px var(--pri);border-top-color:transparent}
+.lbgap{text-align:center;color:var(--mute);line-height:1;padding:2px 0}
+
+/* ===== Countdowns ===== */
+.cdw{display:grid;gap:8px;margin:0 0 6px}
+.cdr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--ac,var(--pri));border-radius:12px;padding:9px 10px 9px 12px}
+.cdl{min-width:0}.cdl b{display:block;font-size:.95rem;line-height:1.25}.cdl small{display:block;color:var(--mute);font-size:.75rem;line-height:1.3}
+.cdu{display:flex;gap:5px;flex:none}
+.cdu span{min-width:42px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 0 3px}
+.cdu b{display:block;font-size:1.05rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.cdu i{display:block;font-style:normal;font-size:.6rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.cdd{font-weight:600;font-size:.88rem;text-align:right}
+.cdn{font-size:.8rem;margin:0 0 18px}
+@media (max-width:360px){.cdu span{min-width:36px}.cdu b{font-size:.95rem}}
 </style></head>
-<body><div class="wrap">
-<header class="brand"><div class="mark">HET</div><div><div class="bn">Highly Exceptional Tutorial</div><div class="bs">Computer-Based Test</div></div></header>
+<body><canvas id="snow" aria-hidden="true"></canvas><div class="wrap">
+<div id="lights" aria-hidden="true"></div>
+<header class="brand"><div class="mark">HET</div><div><div class="bn">Highly Exceptional Tutorial</div><div class="bs">Computer-Based Test</div></div><button type="button" class="tbtn" id="themebtn" aria-label="Switch between dark and light mode"></button></header>
 
 <div id="own" class="card hide"><h1>Tutor view</h1><p class="mute">Results saved by signed-in students.</p>
 <div class="row"><button id="ownbtn">Load all results</button><button id="csvbtn">Copy as spreadsheet (CSV)</button><button id="delall" class="del">Delete all results</button></div>
@@ -179,8 +217,8 @@ button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(20,48,95,.28)}
 <textarea id="csvbox" readonly rows="6" class="hide" style="width:100%;margin-top:10px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
 <div id="ownlist" style="margin-top:10px"></div>
 <hr><h2>Leaderboard</h2>
-<p class="mute">Ranked by best score, then fastest time. Tests that ended early are not counted. Preview first, then announce to show the top three to every student.</p>
-<div class="row"><button id="prevtop">Preview top 3</button><button id="annc" class="pri">Announce top 3</button><button id="unannc">Remove announcement</button></div>
+<p class="mute">Ranked by best score, then fastest time. Tests that ended early are not counted. Preview first, then announce to show the top three to every student. Students see their own live rank after each test; use Sync live leaderboard once to add results saved before this update. With Auto-announce ON, the top three is updated by itself each time a student finishes and shows to everyone. A manual announcement always shows first.</p>
+<div class="row"><button id="prevtop">Preview top 3</button><button id="lbsync">Sync live leaderboard</button><button id="autoBtn" type="button">Auto-announce top 3</button><button id="rebuildLive" type="button">Rebuild live top 3</button><button id="annc" class="pri">Announce top 3</button><button id="unannc">Remove announcement</button></div>
 </div>
 <div id="adm" class="card hide"><h1>Admin: opening hours</h1>
 <p class="mute">Only people with edit access to this page can change these settings. All times are Nigeria time (WAT).</p>
@@ -197,15 +235,20 @@ button.pri:hover:not(:disabled){box-shadow:0 4px 14px rgba(20,48,95,.28)}
 <div id="closed" class="card hide"><h1>The test is closed</h1><p class="mute">It reopens automatically. You do not need to refresh this page.</p><div class="cd" id="cd"></div><p id="reopen" style="margin:0;font-weight:600"></p><button type="button" id="retry" class="pri hide" style="margin-top:14px">Retry</button></div>
 
 <div id="start" class="card">
+  <div class="xmas"><svg class="xi" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="21" y="41" width="6" height="6" rx="1" fill="#8B5E3C"/><polygon points="24,12 36,27 12,27" fill="#2DBB85"/><polygon points="24,19 39,36 9,36" fill="#1FA574"/><polygon points="24,26 42,44 6,44" fill="#16865F"/><polygon points="24.0,1.5 25.6,5.7 30.2,6.0 26.7,8.9 27.8,13.3 24.0,10.8 20.2,13.3 21.3,8.9 17.8,6.0 22.4,5.7" fill="#F2B84B"/><circle cx="20" cy="31" r="1.9" fill="#E5484D"/><circle cx="29" cy="25" r="1.7" fill="#F2B84B"/><circle cx="31" cy="39" r="1.9" fill="#E5484D"/><circle cx="17" cy="40" r="1.7" fill="#F2B84B"/><circle cx="24" cy="35" r="1.6" fill="#F1F5F9"/></svg><div class="xb"><div class="xt">Merry Christmas from the HET team</div><div class="xs">Wishing every student a joyful and successful season.</div></div><svg class="xh" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><g transform="translate(24 27)"><g transform="rotate(-152)"><path d="M0 0 Q11 -10 23 0 Q11 10 0 0Z" fill="#16865F"/><path d="M2 0 L20 0" stroke="#2DBB85" stroke-width="1.2" stroke-linecap="round"/></g><g transform="rotate(-28)"><path d="M0 0 Q11 -10 23 0 Q11 10 0 0Z" fill="#1FA574"/><path d="M2 0 L20 0" stroke="#0F6B4A" stroke-width="1.2" stroke-linecap="round"/></g><g transform="rotate(90)"><path d="M0 0 Q9 -8 18 0 Q9 8 0 0Z" fill="#16865F"/></g></g><circle cx="21.5" cy="26" r="3.6" fill="#E5484D"/><circle cx="27.5" cy="26.5" r="3.6" fill="#E5484D"/><circle cx="24.5" cy="31" r="3.6" fill="#C62F3A"/><circle cx="20.6" cy="25" r="1" fill="#fff" opacity=".7"/><circle cx="26.6" cy="25.5" r="1" fill="#fff" opacity=".7"/><circle cx="23.6" cy="30" r="1" fill="#fff" opacity=".7"/></svg></div>
+  <div class="cdw" id="cdw" aria-label="Countdowns"></div>
+  <p class="mute cdn">The UTME runs 15–25 March 2027. Your own date, time and centre are on your JAMB slip.</p>
   <h1 id="ttl"></h1>
   <p class="mute" id="meta"></p>
   <p class="mute" id="hrs" style="margin-top:0"></p>
-  <label for="nm">Candidate name</label><input type="text" id="nm" placeholder="Enter your full name" autocomplete="name">
+  <label for="nm">Your name <span class="req">(required)</span></label><input type="text" id="nm" placeholder="Enter your full name" autocomplete="name" maxlength="60" aria-required="true">
+  <div class="alert hide" id="nmerr" role="alert" style="margin:-8px 0 16px">Please enter your name before you start the test.</div>
   <ul class="mute" aria-label="Test rules">
     <li>Tap an option to answer. You can change it any time before submitting.</li>
     <li>Pick a subject tab, then use the numbers to jump to any question. Green means answered and amber means flagged.</li>
     <li class="kbd">On a computer you can press A to E to answer, N for next, P for previous and F to flag.</li>
     <li>The test submits itself when the timer reaches zero.</li>
+    <li>You must enter your name to take the test. When you finish, you will see your current rank on the class leaderboard.</li>
     <li>A calculator is available during the test. Tap <b>Calculator</b> at the top, next to the timer.</li>
     <li><b>Do not leave this page.</b> If you switch tabs or apps, you get one warning. If you leave a second time, your test ends automatically and is marked as ended early.</li>
   </ul>
@@ -421,7 +464,10 @@ function fmt(s){var m=Math.floor(s/60),r=s%60;return String(m).padStart(2,"0")+"
 
 async function startTest(){
   if(closedInfo().closed){ applyGate(); return; }
-  name = ($("nm").value.trim() || "Candidate").slice(0,60);
+  var nm0 = cleanName($("nm").value);
+  if(!nm0){ nameErr(true); return; }
+  name = nm0;
+  document.body.classList.add("exam-on");
   $("board").classList.add("hide");
   $("start").classList.add("hide"); $("exam").classList.remove("hide");
   $("who").textContent = name; running = true;
@@ -510,6 +556,7 @@ $("dlgyes").onclick = function(){ finish(); };
 
 function finish(){
   if(done) return; done = true; running = false;
+  document.body.classList.remove("exam-on");
   clearInterval(tick);
   $("dlg").classList.add("hide");
   $("exam").classList.add("hide");
@@ -522,7 +569,7 @@ function finish(){
   var d = document.createElement("div"); d.className = "mute";
   d.textContent = "Time used: " + fmt(MINUTES*60-left) + " · Unanswered: " + ans.filter(function(a){return a===null}).length;
   var mt = document.createElement("div"); mt.className = "meter"; var mi = document.createElement("i"); mi.style.width = "0%"; setTimeout(function(){ mi.style.width = pct + "%"; }, 80); mt.appendChild(mi);
-  c.appendChild(h); c.appendChild(s); c.appendChild(mt); c.appendChild(d); countUp(s, sc, N, pct);
+  c.appendChild(h); c.appendChild(s); c.appendChild(mt); c.appendChild(d); c.appendChild(xmasLine(pct)); countUp(s, sc, N, pct);
   var bd = document.createElement("div"); bd.className = "breakdown";
   SUBJ.forEach(function(S){ var n = 0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } var row = document.createElement("div"); row.className = "sb"; var l1 = document.createElement("span"); l1.textContent = S[0]; var l2 = document.createElement("span"); l2.textContent = n + " / " + (S[2]-S[1]); var br = document.createElement("div"); br.className = "sbar"; var bi = document.createElement("i"); bi.style.width = Math.round(n/(S[2]-S[1])*100) + "%"; br.appendChild(bi); row.appendChild(l1); row.appendChild(l2); row.appendChild(br); bd.appendChild(row); });
   c.appendChild(bd);
@@ -544,10 +591,12 @@ function finish(){
   };
   c.appendChild(ta); c.appendChild(cp); c.appendChild(shb); c.appendChild(wa);
   var sv = document.createElement("div"); sv.className = "mute"; sv.style.marginTop = "10px"; sv.textContent = "Saving your result…"; c.appendChild(sv);
-  saveResult({name:name, sc:sc, total:N, pct:pct, subjects:lines.slice(3,3+SUBJ.length).join(" · "), time:fmt(MINUTES*60-left), secs:MINUTES*60-left, auto:leftPage, early:leftPage, at:Date.now()}, sv);
+  var savedP = saveResult({name:name, sc:sc, total:N, pct:pct, subjects:lines.slice(3,3+SUBJ.length).join(" · "), time:fmt(MINUTES*60-left), secs:MINUTES*60-left, auto:leftPage, early:leftPage, at:Date.now()}, sv);
   if(leftPage){ var w = document.createElement("div"); w.className = "alert"; w.textContent = "⚠ Test ended early: you left the test page twice, so it was submitted automatically before the time was up (" + fmt(left) + " remaining)."; c.appendChild(w); }
   var rb = document.createElement("button"); rb.textContent = "Retake test"; rb.style.marginTop = "12px"; rb.onclick = function(){ location.reload(); };
   c.appendChild(rb); r.appendChild(c);
+  var lbc = el("div","card"); r.appendChild(lbc); lbc.appendChild(el("h1",null,"Your ranking")); lbc.appendChild(el("p","mute","Working out your rank…"));
+  savedP.then(function(info){ renderRank(lbc, info); }, function(){ renderRank(lbc, {uid:null, best:null, early:leftPage}); });
   var rc = document.createElement("div"); rc.className = "card";
   var rh = document.createElement("h1"); rh.textContent = "Review"; rc.appendChild(rh);
   QUESTIONS.forEach(function(q,i){
@@ -568,6 +617,7 @@ function finish(){
 function cancelTest(){
   if(!running || done) return;
   done = true; running = false; clearInterval(tick);
+  document.body.classList.remove("exam-on");
   $("dlg").classList.add("hide"); $("exam").classList.add("hide");
   var r = $("res"); r.classList.remove("hide"); r.innerHTML = "";
   var c = document.createElement("div"); c.className = "card";
@@ -593,19 +643,112 @@ window.addEventListener("pagehide", function(){ if(running && !done && leaves >=
 $("warnok").onclick = function(){ $("warn").classList.add("hide"); };
 
 async function saveResult(rec, note){
+  var info = {uid:null, name:rec.name, best:(rec.early ? null : {sc:rec.sc, pct:rec.pct, s:rec.secs}), early:!!rec.early};
   try{
     var db = await claude.use("db"), user = await claude.use("user");
     var id = user ? await user.id() : null;
-    if(!db || !id){ note.textContent = "Result not saved (no connection to the database). Send the text above to your tutor."; return; }
+    info.uid = id;
+    if(!db || !id){ note.textContent = "Result not saved (no connection to the database). Send the text above to your tutor."; return info; }
     var ref = db.doc("results/" + id), prev = await ref.get(), h = [];
     if(prev.exists){ var pd = prev.data(); if(pd && Array.isArray(pd.history)) h = pd.history.slice(); }
     h.push({sc:rec.sc, pct:rec.pct, at:rec.at, secs:rec.secs, early:!!rec.early});
     var b = null;
     h.forEach(function(x){ if(x.early) return; var xs = x.secs==null ? 1e9 : x.secs; if(!b || x.sc>b.sc || (x.sc===b.sc && xs<b.s)) b = {sc:x.sc, pct:x.pct, s:xs}; });
+    info.best = b;
     var extra = {history:h, attempts:h.length, uid:id, bestSc:b?b.sc:null, bestPct:b?b.pct:null, bestSecs:b&&b.s<1e9?b.s:null};
     await ref.set(Object.assign({}, rec, extra));
     note.textContent = "Your result has been saved for your tutor ✓";
+    /* public leaderboard entry: name and best score only */
+    if(b){ try{ await db.doc("leaderboard/" + id).set({uid:id, name:rec.name, sc:b.sc, total:rec.total, pct:b.pct, secs:(b.s<1e9?b.s:null), at:Date.now()}); }catch(e2){} }
   }catch(e){ note.textContent = "Could not save your result (" + ((e && e.code) || "error") + "). Send the text above to your tutor."; }
+  return info;
+}
+
+/* ===== Christmas message + live ranking after a test ===== */
+function xmasLine(pct){
+  var t = pct>=70 ? "Excellent work. Merry Christmas, and keep it up!"
+        : pct>=50 ? "Good effort. Keep practising and your score will keep climbing. Merry Christmas!"
+        : "Keep going. Every practice test brings you closer to your target score. Merry Christmas!";
+  return el("div","xmsg",t);
+}
+function lbRows(rows, me){
+  var list = rows.filter(function(x){ return x && typeof x.sc==="number" && isFinite(x.sc); }).map(function(x){
+    return {uid:x.uid||null, name:String(x.name||"Candidate").slice(0,60), sc:x.sc, total:x.total||N, pct:x.pct, secs:(typeof x.secs==="number" && isFinite(x.secs)) ? x.secs : 1e9};
+  });
+  if(me && me.uid && me.best){
+    var mine = {uid:me.uid, name:me.name, sc:me.best.sc, total:N, pct:me.best.pct, secs:(me.best.s<1e9 ? me.best.s : 1e9)}, k = -1;
+    list.forEach(function(x,i){ if(x.uid===me.uid) k = i; });
+    if(k>-1) list[k] = mine; else list.push(mine);
+  }
+  list.sort(function(a,b){ return (b.sc-a.sc) || (a.secs-b.secs); });
+  list.forEach(function(x,i){ x.rank = (i>0 && list[i-1].sc===x.sc && list[i-1].secs===x.secs) ? list[i-1].rank : i+1; });
+  return list;
+}
+function lbLine(x, mine, first){
+  var row = el("div","lbrow" + (mine?" me":"") + (first?" first":""));
+  row.appendChild(el("span","rk" + (x.rank<=3 ? " r"+x.rank : ""), String(x.rank)));
+  var n = el("span","nm",x.name); if(mine) n.appendChild(el("span","tag","You")); row.appendChild(n);
+  row.appendChild(el("span","sc",x.sc + "/" + x.total));
+  row.appendChild(el("span","tm",x.secs<1e9 ? fmt(x.secs) : (x.time||"")));
+  return row;
+}
+function topEntries(list){
+  return list.slice(0,3).filter(function(x){ return x.uid; }).map(function(x){
+    return {uid:x.uid, name:x.name, sc:x.sc, total:x.total, pct:(typeof x.pct==="number" ? x.pct : Math.round(x.sc/x.total*100)), secs:(x.secs<1e9 ? x.secs : null), time:(x.secs<1e9 ? fmt(x.secs) : "")};
+  });
+}
+/* keeps board/live equal to the real top three: anyone who passes a top-three student replaces them */
+async function updateLive(db, list, by){
+  var top = topEntries(list); if(!top.length) return;
+  var cur = null; try{ var d = await db.doc("board/live").get(); cur = d.exists ? d.data() : null; }catch(e){}
+  var same = cur && Array.isArray(cur.top) && cur.top.length===top.length && cur.top.every(function(x,i){ return x.uid===top[i].uid && x.sc===top[i].sc && (x.secs==null ? null : x.secs)===top[i].secs; });
+  if(same) return;
+  await db.doc("board/live").set({top:top, at:Date.now(), by:by});
+}
+async function renderRank(box, info){
+  info = info || {uid:null, best:null};
+  box.innerHTML = "";
+  box.appendChild(el("h1",null,"Your ranking"));
+  var body = el("div"); box.appendChild(body);
+  async function draw(){
+    body.innerHTML = ""; body.appendChild(el("p","mute","Working out your rank…"));
+    var rows = null, failed = false, db = null;
+    try{
+      db = await claude.use("db"); if(!db) throw new Error("nodb");
+      var snap = await db.collection("leaderboard").get();
+      rows = snap.docs.map(function(d){ return Object.assign({uid:d.id}, d.data()); });
+    }catch(e){ failed = true; }
+    body.innerHTML = "";
+    if(failed){
+      body.appendChild(el("p","mute","Your ranking is not available right now. Your result is still shown above. Tap Try again in a moment."));
+    } else {
+      var list = lbRows(rows, info), me = null;
+      list.forEach(function(x){ if(info.uid && x.uid===info.uid) me = x; });
+      if(me){
+        body.appendChild(el("div","rank","Your current rank: #" + me.rank));
+        body.appendChild(el("div","mute","out of " + list.length + " ranked student" + (list.length===1?"":"s") + " · your best: " + me.sc + "/" + me.total + (me.secs<1e9 ? " in " + fmt(me.secs) : "")));
+        if(me.rank<=3 && me.sc>0) body.appendChild(el("div","ok","You are in the top three. Well done!"));
+      } else if(info.early){
+        body.appendChild(el("div","xmsg","Your test ended early, so it is not ranked. Stay on the test page next time to join the leaderboard."));
+      } else if(!list.length){
+        body.appendChild(el("p","mute","No ranked results yet."));
+      }
+      /* names of other students appear only when the top three is announced (by the tutor or automatically) */
+      var pub = null;
+      if(BOARD && BOARD.top && BOARD.top.length && !BOARD.auto) pub = BOARD.top.map(function(x,i){ return {uid:x.uid, name:x.name, sc:x.sc, total:x.total, secs:1e9, time:x.time, rank:i+1}; });
+      else if(AUTOON) pub = list.slice(0,3);
+      if(pub && pub.length){
+        body.appendChild(el("h2",null,"Top three"));
+        var wrap = el("div");
+        pub.forEach(function(x,i){ wrap.appendChild(lbLine(x, !!(info.uid && x.uid===info.uid), i===0)); });
+        body.appendChild(wrap);
+      }
+      body.appendChild(el("p","mute","Ranked by best score, then fastest time. Tests that ended early are not counted."));
+      if(me && info.best && info.uid){ updateLive(db, list, info.uid).catch(function(){}); }
+    }
+    var rf = el("button",null,failed ? "Try again" : "Refresh ranking"); rf.type = "button"; rf.onclick = draw; body.appendChild(rf);
+  }
+  await draw();
 }
 
 (async function(){
@@ -649,6 +792,7 @@ async function deleteResult(r, btn, reload){
   var msg = $("delmsg"); btn.disabled = true; msg.textContent = "Deleting…";
   try{
     var db = await claude.use("db"); await db.doc("results/" + r.docId).delete();
+    try{ await db.doc("leaderboard/" + r.docId).delete(); await rebuildLive(); }catch(e0){}
     await $(reload||"ownbtn").onclick();
     var onBoard = BOARD && BOARD.top && BOARD.top.some(function(x){ return x.uid===r.docId; });
     msg.textContent = "Result deleted." + (onBoard ? " This student is still on the announced top three. Click Remove announcement or announce again." : "");
@@ -662,6 +806,8 @@ $("delall").onclick = async function(){
   try{
     var db = await claude.use("db"), snap = await db.collection("results").get();
     for(var i=0;i<snap.docs.length;i++){ await db.doc("results/" + snap.docs[i].id).delete(); n++; }
+    try{ var ls = await db.collection("leaderboard").get(); for(var j=0;j<ls.docs.length;j++){ await db.doc("leaderboard/" + ls.docs[j].id).delete(); } }catch(e0){}
+    try{ await db.doc("board/live").set({top:[], at:Date.now(), by:"admin"}); }catch(e0){}
     await db.doc("board/top3").set({visible:false, at:Date.now(), top:[]}); BOARD = null; drawBoard();
     $("ownlist").textContent = ""; $("csvbox").classList.add("hide"); $("csvbox").value = "";
     msg.textContent = "Deleted " + n + " result" + (n===1?"":"s") + ".";
@@ -684,7 +830,19 @@ $("csvbtn").onclick = async function(){
 };
 
 /* ===== Opening hours, leaderboard ===== */
+function cleanName(v){
+  v = String(v||"").replace(/\s+/g," ").trim().slice(0,60);
+  return (v.length>=2 && /[A-Za-z\u00C0-\uFFFF]/.test(v)) ? v : "";
+}
+function nameErr(on){
+  $("nmerr").classList.toggle("hide", !on);
+  $("nm").setAttribute("aria-invalid", on ? "true" : "false");
+  if(on){ $("nm").focus(); }
+}
+$("nm").addEventListener("input", function(){ nameErr(false); });
+$("nm").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); $("go").click(); } });
 $("go").onclick = async function(){
+  if(!cleanName($("nm").value)){ nameErr(true); return; }
   var b = this; b.disabled = true; b.textContent = "Checking…";
   var fresh = false; try{ fresh = await loadShared(); }catch(e){}
   b.disabled = false; b.textContent = "Start test";
@@ -700,7 +858,7 @@ function cleanSched(v){
     once:{on:o.on===true && dt.test(o.from) && dt.test(o.to), from:dt.test(o.from)?o.from:"", to:dt.test(o.to)?o.to:""},
     override:(v&&(v.override==="closed"||v.override==="open"))?v.override:"auto"};
 }
-var SCHED = DEFAULT_SCHED, BOARD = null, MYID = null, schedLoaded = false, schedOK = false;
+var AUTOON = false, SCHED = DEFAULT_SCHED, BOARD = null, MYID = null, schedLoaded = false, schedOK = false;
 function watNow(){ return new Date(Date.now()+3600000); }
 function stampOf(d){ return d.toISOString().slice(0,16); }
 function hm(t){ var p=(t||"00:00").split(":"); return (+p[0]||0)*60+(+p[1]||0); }
@@ -748,7 +906,7 @@ function drawBoard(){
   if(!BOARD || !BOARD.top || !BOARD.top.length || running){ box.classList.add("hide"); return; }
   box.classList.remove("hide");
   var card = el("div","card"); card.appendChild(el("h1",null,"Top three"));
-  card.appendChild(el("div","mute","Announced " + new Date(BOARD.at||Date.now()).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}) + ". Ranked by best score, then fastest time."));
+  card.appendChild(el("div","mute",(BOARD.auto ? "Live top three, updated " : "Announced ") + new Date(BOARD.at||Date.now()).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}) + ". Ranked by best score, then fastest time."));
   var pod = el("div","podium"), me = -1;
   [1,0,2].forEach(function(i){
     var x = BOARD.top[i]; if(!x) return;
@@ -780,9 +938,11 @@ async function loadShared(){
     schedOK = true; ok = true;
     var bd = await db.doc("board/top3").get();
     BOARD = (bd.exists && bd.data() && bd.data().visible) ? bd.data() : null;
+    try{ var ad = await db.doc("config/autotop").get(); AUTOON = !!(ad.exists && ad.data() && ad.data().on===true); }catch(e1){ AUTOON = false; }
+    if(!BOARD && AUTOON){ try{ var ld = await db.doc("board/live").get(), lv = ld.exists ? ld.data() : null; if(lv && Array.isArray(lv.top) && lv.top.length) BOARD = Object.assign({}, lv, {visible:true, auto:true}); }catch(e2){} }
   }catch(e){}
   schedLoaded = true;
-  applyGate(); drawBoard(); fillSched();
+  applyGate(); drawBoard(); fillSched(); paintAuto();
   return ok;
 }
 applyGate(); loadShared();
@@ -939,5 +1099,130 @@ document.addEventListener("keydown", function(e){
   else if((k==="p" || k==="ArrowLeft") && cur>0){ show(cur-1); e.preventDefault(); }
   else if(k==="f"){ flg[cur] = !flg[cur]; show(cur); e.preventDefault(); }
 });
+/* ===== Admin: build the live leaderboard from saved results ===== */
+$("lbsync").onclick = async function(){
+  var box = $("ownlist"), b = this; box.textContent = "Syncing…"; b.disabled = true;
+  try{
+    var db = await claude.use("db"), snap = await db.collection("results").get(), n = 0;
+    for(var i=0;i<snap.docs.length;i++){
+      var r = snap.docs[i].data(), id = snap.docs[i].id;
+      var sc = r.bestSc!=null ? r.bestSc : ((r.early||r.auto) ? null : r.sc); if(sc==null) continue;
+      var secs = r.bestSecs!=null ? r.bestSecs : (r.secs!=null ? r.secs : null);
+      await db.doc("leaderboard/" + id).set({uid:id, name:String(r.name||"Candidate").slice(0,60), sc:sc, total:r.total||N, pct:(r.bestPct!=null?r.bestPct:r.pct)||0, secs:secs, at:Date.now()}); n++;
+    }
+    try{ await rebuildLive(); }catch(e3){}
+    box.textContent = "Live leaderboard synced: " + n + " student" + (n===1?"":"s") + ".";
+  }catch(e){ box.textContent = "Could not sync (" + ((e && e.code) || "error") + "). Check that the new Firestore rules are published."; }
+  b.disabled = false;
+};
+
+/* ===== Admin: automatic top three ===== */
+async function rebuildLive(){
+  var db = await claude.use("db"), snap = await db.collection("leaderboard").get();
+  var list = lbRows(snap.docs.map(function(d){ return Object.assign({uid:d.id}, d.data()); }), null);
+  if(!list.length){ await db.doc("board/live").set({top:[], at:Date.now(), by:"admin"}); return 0; }
+  await updateLive(db, list, "admin"); return Math.min(3, list.length);
+}
+function paintAuto(){ var b = $("autoBtn"); if(b) b.textContent = "Auto-announce top 3: " + (AUTOON ? "ON" : "OFF"); }
+$("autoBtn").onclick = async function(){
+  var box = $("ownlist"), b = this; b.disabled = true;
+  try{
+    var db = await claude.use("db"), v = !AUTOON;
+    await db.doc("config/autotop").set({on:v});
+    AUTOON = v; if(v) await rebuildLive();
+    await loadShared();
+    box.textContent = v ? "Auto-announce is ON. The top three updates itself when students finish." : "Auto-announce is OFF. Students only see a top three that you announce.";
+  }catch(e){ box.textContent = "Could not change it (" + ((e && e.code) || "error") + "). Check the new Firestore rules are published."; }
+  b.disabled = false; paintAuto();
+};
+$("rebuildLive").onclick = async function(){
+  var box = $("ownlist"); box.textContent = "Rebuilding…";
+  try{ var n = await rebuildLive(); await loadShared(); box.textContent = n ? "Live top three rebuilt from the leaderboard." : "No ranked students yet, the live top three is empty."; }
+  catch(e){ box.textContent = "Could not rebuild (" + ((e && e.code) || "error") + ")."; }
+};
+
+/* ===== Christmas touches: theme toggle, lights, snow, countdown ===== */
+(function(){
+  var root = document.documentElement, tb = $("themebtn");
+  function paint(){
+    var light = root.getAttribute("data-theme")==="light";
+    tb.textContent = light ? "Dark mode" : "Light mode";
+    var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", light ? "#11734F" : "#0D1117");
+  }
+  tb.onclick = function(){
+    var light = root.getAttribute("data-theme")==="light";
+    if(light) root.removeAttribute("data-theme"); else root.setAttribute("data-theme","light");
+    try{ localStorage.setItem("het-theme", light ? "dark" : "light"); }catch(e){}
+    paint();
+  };
+  paint();
+
+  /* ===== Countdowns (Nigeria time, WAT = UTC+1). Edit dates here. ===== */
+  var COUNTS = [
+    {k:"Christmas", sub:"25 Dec 2026", at:Date.UTC(2026,11,24,23,0,0), end:Date.UTC(2026,11,25,23,0,0), ac:"var(--red)", done:"It is Christmas Day. Merry Christmas!"},
+    {k:"New Year", sub:"1 Jan 2027", at:Date.UTC(2026,11,31,23,0,0), end:Date.UTC(2027,0,1,23,0,0), ac:"var(--gold)", done:"Happy New Year!"},
+    {k:"JAMB UTME", sub:"Starts 15 Mar 2027", at:Date.UTC(2027,2,14,23,0,0), end:Date.UTC(2027,2,25,23,0,0), ac:"var(--pri)", done:"UTME window is open until 25 March. All the best!"}
+  ];
+  var cdw = $("cdw");
+  COUNTS.forEach(function(c){
+    var r = el("div","cdr"); r.style.setProperty("--ac", c.ac);
+    var l = el("div","cdl"); l.appendChild(el("b",null,c.k)); l.appendChild(el("small",null,c.sub)); r.appendChild(l);
+    var u = el("div","cdu"); c.nums = {};
+    [["d","days"],["h","hrs"],["m","min"],["s","sec"]].forEach(function(p){ var sp = el("span"), n = el("b",null,"0"), t = el("i",null,p[1]); sp.appendChild(n); sp.appendChild(t); u.appendChild(sp); c.nums[p[0]] = n; });
+    c.row = r; c.units = u; c.msg = el("div","cdd hide",c.done); r.appendChild(u); r.appendChild(c.msg); cdw.appendChild(r);
+  });
+  function tickCounts(){
+    var now = Date.now(), shown = 0;
+    COUNTS.forEach(function(c){
+      if(now >= c.end){ c.row.classList.add("hide"); return; }
+      c.row.classList.remove("hide"); shown++;
+      var left = c.at - now;
+      if(left <= 0){ c.units.classList.add("hide"); c.msg.classList.remove("hide"); return; }
+      c.units.classList.remove("hide"); c.msg.classList.add("hide");
+      var t = Math.floor(left/1000);
+      c.nums.d.textContent = Math.floor(t/86400);
+      c.nums.h.textContent = String(Math.floor(t%86400/3600)).padStart(2,"0");
+      c.nums.m.textContent = String(Math.floor(t%3600/60)).padStart(2,"0");
+      c.nums.s.textContent = String(t%60).padStart(2,"0");
+    });
+    cdw.classList.toggle("hide", !shown);
+  }
+  tickCounts(); setInterval(tickCounts, 1000);
+
+  var cv = $("snow"), cx = cv.getContext("2d"), fl = [], W = 0, H = 0, cleared = false, last = 0, wind = 0;
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ cv.classList.add("hide"); return; }
+  /* soft round flake sprites drawn once (white for dark mode, slate for light mode) */
+  function sprite(rgb){
+    var c = document.createElement("canvas"); c.width = c.height = 32; var x = c.getContext("2d"), g = x.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0, "rgba("+rgb+",1)"); g.addColorStop(.4, "rgba("+rgb+",.8)"); g.addColorStop(1, "rgba("+rgb+",0)");
+    x.fillStyle = g; x.fillRect(0,0,32,32); return c;
+  }
+  var SP = {dark:sprite("255,255,255"), light:sprite("92,134,160")};
+  /* z = depth: far flakes are small, slow and faint; near flakes are bigger, faster and softer */
+  function mk(any){ var z = Math.pow(Math.random(), 1.6); return {x:Math.random()*W, y:any ? Math.random()*H : -20, z:z, d:3+z*13, v:.22+z*.85, a:.22+z*.5, p:Math.random()*6.28, w:.4+Math.random()*.8}; }
+  function size(){
+    var dpr = Math.min(window.devicePixelRatio||1, 2); W = window.innerWidth; H = window.innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(Math.min(46, Math.max(22, W/14)));
+    while(fl.length<n) fl.push(mk(true)); fl.length = n;
+  }
+  size(); window.addEventListener("resize", size);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    if(running || document.hidden){ if(!cleared){ cx.clearRect(0,0,W,H); cleared = true; } last = now; return; }
+    cleared = false; var dt = Math.min(3, (now-last)/16.7 || 1); last = now;
+    cx.clearRect(0,0,W,H);
+    wind = Math.sin(now/5200)*.22 + Math.sin(now/1900)*.08;
+    var img = root.getAttribute("data-theme")==="light" ? SP.light : SP.dark;
+    for(var i=0;i<fl.length;i++){
+      var f = fl[i];
+      f.y += f.v*dt; f.x += (wind*(.4+f.z) + Math.sin(now/1300 + f.p)*.18*f.w)*dt;
+      if(f.y>H+20){ fl[i] = mk(false); continue; }
+      if(f.x<-20) f.x = W+20; else if(f.x>W+20) f.x = -20;
+      cx.globalAlpha = f.a; cx.drawImage(img, f.x-f.d/2, f.y-f.d/2, f.d, f.d);
+    }
+    cx.globalAlpha = 1;
+  })(0);
+})();
 </script>
 </body></html>
