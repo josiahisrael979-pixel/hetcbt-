@@ -423,8 +423,6 @@ var RAW = [
 ["The acceleration due to gravity at the surface of the moon is approximately", ["Equal to that of the earth", "Half that of the earth", "One-sixth that of the earth", "Six times that of the earth"], 2, "The moon's gravitational acceleration is approximately one-sixth of the earth's gravitational acceleration."],
 ["The gravitational force between two bodies is inversely proportional to", ["Their masses", "The square of the distance between their centres", "The product of their masses", "Their volumes"], 1, "According to Newton's law of universal gravitation: F = Gm₁m₂/r²."],
 ["The gravitational field intensity at a point 8 × 10⁶ m from the centre of a planet of mass 6 × 10²⁴ kg is (G = 6.67 × 10⁻¹¹ Nm²kg⁻²).", ["4.25 N/kg", "6.25 N/kg", "8.25 N/kg", "10.25 N/kg"], 1, "Gravitational field intensity: g = GM/r² Substituting: g = (6.67 × 10⁻¹¹ × 6 × 10²⁴)/(8 × 10⁶)² g = 4.002 × 10¹⁴ / 6.4 × 10¹³ g ≈ 6.25 N/kg."],
-["Calculate the gravitational potential at a point 8 × 10⁶ m from the centre of a planet of mass 6 × 10²⁴ kg. (G = 6.67 × 10⁻¹¹ Nm²kg⁻²).", ["-2.5 × 10⁷ J/kg", "-5.0 × 10⁷ J/kg", "-7.5 × 10⁷ J/kg", "-10.0 × 10⁷ J/kg"], 1, "Gravitational potential: V = -GM/r Substituting: V = -(6.67 × 10⁻¹¹ × 6 × 10²⁴)/(8 × 10⁶) V = -4.002 × 10¹⁴ / 8 × 10⁶ V ≈ -5.0 × 10⁷ J/kg. NOTE: Gravitational potential is negative when zero potential is taken at infinity."],
-["A satellite revolves around the earth because of", ["Magnetic force", "Electrostatic force", "Gravitational force", "Nuclear force"], 2, "Earth's gravitational attraction provides the centripetal force required for the satellite's orbital motion."],
 ["Neither James nor his brothers have submitted _____ assignment.", ["their", "his", "our", "them"], 0, "With \"neither...nor\", the verb and pronoun agree with the nearer subject, \"brothers\", so \"their\"."],
 ["The committee has submitted _____ report to the management.", ["their", "its", "it's", "them"], 1, "A committee acting as one body takes \"its\". \"It's\" means \"it is\"."],
 ["One of the boys _____ responsible for the damage.", ["are", "were", "is", "have"], 2, "The subject is \"one\", so the verb is singular."],
@@ -527,8 +525,9 @@ var RAW = [
 ["Which of the following is a characteristic property of ionic compounds?", ["They generally have low melting points.", "They are always gases at room temperature.", "They generally have high melting points.", "They do not dissolve in any solvent."], 2, "Strong forces between ions give high melting points."]
 ];
 var QUESTIONS = RAW.map(function(r){ return {q:r[0], o:r[1], a:r[2], e:r[3]||""}; });
-var SUBJ = [['Biology',0,40],['Physics',40,82],['English Language',82,142],['Chemistry',142,182]];
+var SUBJ = [['Biology',0,40],['Physics',40,80],['English Language',80,140],['Chemistry',140,180]];
 function subj(i){ for(var k=0;k<SUBJ.length;k++){ if(i>=SUBJ[k][1] && i<SUBJ[k][2]) return SUBJ[k][0]; } return ''; }
+function subjMarks(k){ var S=SUBJ[k], n=0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } return Math.round(n/(S[2]-S[1])*100); }
 var UNUSED_SAMPLES = [
   {q:"Sample: Which organelle is known as the powerhouse of the cell?", o:["Nucleus","Mitochondrion","Ribosome","Golgi body"], a:1},
   {q:"Sample: The basic unit of life is the", o:["Tissue","Organ","Cell","Organism"], a:2},
@@ -537,10 +536,11 @@ var UNUSED_SAMPLES = [
 // ==================================================
 
 var L = ["A","B","C","D","E"], N = QUESTIONS.length;
+var TOTAL = SUBJ.length * 100; // JAMB style: each subject is marked out of 100
 var ans = new Array(N).fill(null), flg = new Array(N).fill(false), cur = 0, left = MINUTES*60, tick = null, name = "", done = false, running = false;
 var $ = function(id){return document.getElementById(id)};
 $("ttl").textContent = TITLE;
-$("meta").textContent = N + " questions · " + MINUTES + " minutes";
+$("meta").textContent = N + " questions · " + MINUTES + " minutes · " + TOTAL + " marks";
 
 function fmt(s){var m=Math.floor(s/60),r=s%60;return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0")}
 
@@ -642,21 +642,22 @@ function finish(){
   clearInterval(tick);
   $("dlg").classList.add("hide");
   $("exam").classList.add("hide");
-  var sc = 0; QUESTIONS.forEach(function(q,i){ if(ans[i]===q.a) sc++; });
-  var pct = Math.round(sc/N*100);
+  var sm = SUBJ.map(function(S,k){ return subjMarks(k); });
+  var sc = sm.reduce(function(a,b){ return a+b; }, 0);
+  var pct = Math.round(sc/TOTAL*100);
   var r = $("res"); r.classList.remove("hide"); r.innerHTML = "";
   var c = document.createElement("div"); c.className = "card";
   var h = document.createElement("h1"); h.textContent = "Result: " + name;
-  var s = document.createElement("div"); s.className = "score"; s.textContent = sc + " / " + N + " (" + pct + "%)";
+  var s = document.createElement("div"); s.className = "score"; s.textContent = sc + " / " + TOTAL + " (" + pct + "%)";
   var d = document.createElement("div"); d.className = "mute";
   d.textContent = "Time used: " + fmt(MINUTES*60-left) + " · Unanswered: " + ans.filter(function(a){return a===null}).length;
   var mt = document.createElement("div"); mt.className = "meter"; var mi = document.createElement("i"); mi.style.width = "0%"; setTimeout(function(){ mi.style.width = pct + "%"; }, 80); mt.appendChild(mi);
-  c.appendChild(h); c.appendChild(s); c.appendChild(mt); c.appendChild(d); c.appendChild(xmasLine(pct)); countUp(s, sc, N, pct);
+  c.appendChild(h); c.appendChild(s); c.appendChild(mt); c.appendChild(d); c.appendChild(xmasLine(pct)); countUp(s, sc, TOTAL, pct);
   var bd = document.createElement("div"); bd.className = "breakdown";
-  SUBJ.forEach(function(S){ var n = 0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } var row = document.createElement("div"); row.className = "sb"; var l1 = document.createElement("span"); l1.textContent = S[0]; var l2 = document.createElement("span"); l2.textContent = n + " / " + (S[2]-S[1]); var br = document.createElement("div"); br.className = "sbar"; var bi = document.createElement("i"); bi.style.width = Math.round(n/(S[2]-S[1])*100) + "%"; br.appendChild(bi); row.appendChild(l1); row.appendChild(l2); row.appendChild(br); bd.appendChild(row); });
+  SUBJ.forEach(function(S,k){ var row = document.createElement("div"); row.className = "sb"; var l1 = document.createElement("span"); l1.textContent = S[0]; var l2 = document.createElement("span"); l2.textContent = sm[k] + " / 100"; var br = document.createElement("div"); br.className = "sbar"; var bi = document.createElement("i"); bi.style.width = sm[k] + "%"; br.appendChild(bi); row.appendChild(l1); row.appendChild(l2); row.appendChild(br); bd.appendChild(row); });
   c.appendChild(bd);
-  var lines = ["Highly Exceptional Tutorial CBT", "Name: " + name, "Score: " + sc + "/" + N + " (" + pct + "%)"];
-  SUBJ.forEach(function(S){ var n = 0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } lines.push(S[0] + ": " + n + "/" + (S[2]-S[1])); });
+  var lines = ["Highly Exceptional Tutorial CBT", "Name: " + name, "Score: " + sc + "/" + TOTAL + " (" + pct + "%)"];
+  SUBJ.forEach(function(S,k){ var n = 0; for(var i=S[1];i<S[2];i++){ if(ans[i]===QUESTIONS[i].a) n++; } lines.push(S[0] + ": " + sm[k] + "/100 (" + n + "/" + (S[2]-S[1]) + " correct)"); });
   lines.push("Time used: " + fmt(MINUTES*60-left));
   if(leftPage) lines.push("ENDED EARLY: left the test page twice (" + fmt(left) + " of time was remaining)");
   var txt = lines.join("\n");
@@ -673,7 +674,7 @@ function finish(){
   };
   c.appendChild(ta); c.appendChild(cp); c.appendChild(shb); c.appendChild(wa);
   var sv = document.createElement("div"); sv.className = "mute"; sv.style.marginTop = "10px"; sv.textContent = "Saving your result…"; c.appendChild(sv);
-  var savedP = saveResult({name:name, sc:sc, total:N, pct:pct, subjects:lines.slice(3,3+SUBJ.length).join(" · "), time:fmt(MINUTES*60-left), secs:MINUTES*60-left, auto:leftPage, early:leftPage, at:Date.now()}, sv);
+  var savedP = saveResult({name:name, sc:sc, total:TOTAL, pct:pct, subjects:lines.slice(3,3+SUBJ.length).join(" · "), time:fmt(MINUTES*60-left), secs:MINUTES*60-left, auto:leftPage, early:leftPage, at:Date.now()}, sv);
   if(leftPage){ var w = document.createElement("div"); w.className = "alert"; w.textContent = "⚠ Test ended early: you left the test page twice, so it was submitted automatically before the time was up (" + fmt(left) + " remaining)."; c.appendChild(w); }
   var rb = document.createElement("button"); rb.textContent = "Retake test"; rb.style.marginTop = "12px"; rb.onclick = function(){ location.reload(); };
   c.appendChild(rb); r.appendChild(c);
@@ -754,11 +755,11 @@ function xmasLine(pct){
   return el("div","xmsg",t);
 }
 function lbRows(rows, me){
-  var list = rows.filter(function(x){ return x && typeof x.sc==="number" && isFinite(x.sc) && x.total===N; }).map(function(x){
-    return {uid:x.uid||null, name:String(x.name||"Candidate").slice(0,60), sc:x.sc, total:x.total||N, pct:x.pct, secs:(typeof x.secs==="number" && isFinite(x.secs)) ? x.secs : 1e9};
+  var list = rows.filter(function(x){ return x && typeof x.sc==="number" && isFinite(x.sc) && x.total===TOTAL; }).map(function(x){
+    return {uid:x.uid||null, name:String(x.name||"Candidate").slice(0,60), sc:x.sc, total:x.total||TOTAL, pct:x.pct, secs:(typeof x.secs==="number" && isFinite(x.secs)) ? x.secs : 1e9};
   });
   if(me && me.uid && me.best){
-    var mine = {uid:me.uid, name:me.name, sc:me.best.sc, total:N, pct:me.best.pct, secs:(me.best.s<1e9 ? me.best.s : 1e9)}, k = -1;
+    var mine = {uid:me.uid, name:me.name, sc:me.best.sc, total:TOTAL, pct:me.best.pct, secs:(me.best.s<1e9 ? me.best.s : 1e9)}, k = -1;
     list.forEach(function(x,i){ if(x.uid===me.uid) k = i; });
     if(k>-1) list[k] = mine; else list.push(mine);
   }
@@ -1019,9 +1020,9 @@ async function loadShared(){
     if(sd.exists){ var v = sd.data(); if(v && v.daily) SCHED = cleanSched(v); }
     schedOK = true; ok = true;
     var bd = await db.doc("board/top3").get();
-    BOARD = (bd.exists && bd.data() && bd.data().visible && (bd.data().top||[]).every(function(x){ return x.total===N; })) ? bd.data() : null;
+    BOARD = (bd.exists && bd.data() && bd.data().visible && (bd.data().top||[]).every(function(x){ return x.total===TOTAL; })) ? bd.data() : null;
     try{ var ad = await db.doc("config/autotop").get(); AUTOON = !!(ad.exists && ad.data() && ad.data().on===true); }catch(e1){ AUTOON = false; }
-    if(!BOARD && AUTOON){ try{ var ld = await db.doc("board/live").get(), lv = ld.exists ? ld.data() : null; if(lv && Array.isArray(lv.top) && lv.top.length && lv.top.every(function(x){ return x.total===N; })) BOARD = Object.assign({}, lv, {visible:true, auto:true}); }catch(e2){} }
+    if(!BOARD && AUTOON){ try{ var ld = await db.doc("board/live").get(), lv = ld.exists ? ld.data() : null; if(lv && Array.isArray(lv.top) && lv.top.length && lv.top.every(function(x){ return x.total===TOTAL; })) BOARD = Object.assign({}, lv, {visible:true, auto:true}); }catch(e2){} }
   }catch(e){}
   schedLoaded = true;
   applyGate(); drawBoard(); fillSched(); paintAuto();
@@ -1043,7 +1044,7 @@ setInterval(function(){ if(!running && !done && !schedOK && window.__fbConfigure
 
 /* tutor: leaderboard + hours */
 function topFrom(rows){
-  var list = rows.filter(function(r){ return r.total===N; }).map(function(r){
+  var list = rows.filter(function(r){ return r.total===TOTAL; }).map(function(r){
     var sc = r.bestSc!=null ? r.bestSc : ((r.early||r.auto) ? null : r.sc);
     var secs = r.bestSecs!=null ? r.bestSecs : (r.secs!=null ? r.secs : 1e9);
     return {uid:r.uid||null, name:r.name||"Candidate", sc:sc, total:r.total, pct:r.bestPct!=null?r.bestPct:r.pct, secs:secs};
@@ -1188,10 +1189,10 @@ $("lbsync").onclick = async function(){
     var db = await claude.use("db"), snap = await db.collection("results").get(), n = 0;
     for(var i=0;i<snap.docs.length;i++){
       var r = snap.docs[i].data(), id = snap.docs[i].id;
-      if(r.total!==N) continue;
+      if(r.total!==TOTAL) continue;
       var sc = r.bestSc!=null ? r.bestSc : ((r.early||r.auto) ? null : r.sc); if(sc==null) continue;
       var secs = r.bestSecs!=null ? r.bestSecs : (r.secs!=null ? r.secs : null);
-      await db.doc("leaderboard/" + id).set({uid:id, name:String(r.name||"Candidate").slice(0,60), sc:sc, total:r.total||N, pct:(r.bestPct!=null?r.bestPct:r.pct)||0, secs:secs, at:Date.now()}); n++;
+      await db.doc("leaderboard/" + id).set({uid:id, name:String(r.name||"Candidate").slice(0,60), sc:sc, total:r.total||TOTAL, pct:(r.bestPct!=null?r.bestPct:r.pct)||0, secs:secs, at:Date.now()}); n++;
     }
     try{ await rebuildLive(); }catch(e3){}
     box.textContent = "Live leaderboard synced: " + n + " student" + (n===1?"":"s") + ".";
